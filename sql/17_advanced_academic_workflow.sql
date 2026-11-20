@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
   username VARCHAR(50) NULL,
   action VARCHAR(255) NOT NULL,
   details TEXT NULL,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 5. Create announcements table
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS announcements (
   content TEXT NOT NULL,
   author VARCHAR(100) DEFAULT 'Admin',
   category VARCHAR(50) DEFAULT 'University',
-  posted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  posted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   is_active TINYINT(1) DEFAULT 1
 );
 
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS timetables (
   start_time VARCHAR(15) NOT NULL,
   end_time VARCHAR(15) NOT NULL,
   room VARCHAR(50) DEFAULT 'Hall A-101',
-  faculty_name VARCHAR(100) DEFAULT 'Prof. Rumneek'
+  faculty_name VARCHAR(100) DEFAULT 'Prof. Raj Sharma'
 );
 
 -- Seed initial announcements if empty
@@ -87,16 +87,16 @@ INSERT IGNORE INTO announcements (announcement_id, title, content, author, categ
 
 -- Seed initial timetable schedule
 INSERT IGNORE INTO timetables (timetable_id, course_code, course_name, day_of_week, start_time, end_time, room, faculty_name) VALUES
-(1, 'UCS310', 'Database Management Systems', 'Monday', '09:00 AM', '10:30 AM', 'Lab 302', 'Dr. Rumneek Kaur'),
-(2, 'UCS520', 'Computer Networks', 'Monday', '11:00 AM', '12:30 PM', 'Hall 105', 'Dr. Rumneek Kaur'),
-(3, 'UCS310', 'Database Management Systems', 'Wednesday', '10:00 AM', '11:30 AM', 'Hall 201', 'Dr. Rumneek Kaur'),
+(1, 'UCS310', 'Database Management Systems', 'Monday', '09:00 AM', '10:30 AM', 'Lab 302', 'Prof. Raj Sharma'),
+(2, 'UCS520', 'Computer Networks', 'Monday', '11:00 AM', '12:30 PM', 'Hall 105', 'Prof. Raj Sharma'),
+(3, 'UCS310', 'Database Management Systems', 'Wednesday', '10:00 AM', '11:30 AM', 'Hall 201', 'Prof. Raj Sharma'),
 (4, 'UCS503', 'Software Engineering', 'Thursday', '01:00 PM', '02:30 PM', 'Hall 108', 'Prof. Sharma'),
-(5, 'UCS520', 'Computer Networks Lab', 'Friday', '02:00 PM', '04:00 PM', 'Networks Lab B', 'Dr. Rumneek Kaur');
+(5, 'UCS520', 'Computer Networks Lab', 'Friday', '02:00 PM', '04:00 PM', 'Networks Lab B', 'Prof. Raj Sharma');
 
 -- Seed initial audit log entries
 INSERT IGNORE INTO audit_log (log_id, username, action, details) VALUES
 (1, 'doaa30', 'System Initialized', 'AcadHub platform version 2.0 active with 360 degree accountability.'),
-(2, 'rumneek24', 'Attendance Recorded', 'Daily attendance marked for UCS310 Database Management Systems.'),
+(2, 'raj24', 'Attendance Recorded', 'Daily attendance marked for UCS310 Database Management Systems.'),
 (3, 'doaa30', 'Course Enrollment', 'Enrolled student 102403111 in UCS310, UCS520, UCS503.');
 
 -- Update sample study materials with due dates & maximum marks

@@ -13,7 +13,7 @@ AcadHub is engineered to run in **two seamless modes** so you and your team can 
 ### 🌟 Option 1: Instant Zero-Setup Browser Mode (No Java or MySQL required!)
 *Best for quick reviews, collaborator testing, laptops without MySQL, or running directly from GitHub / GitHub Pages!*
 1. Simply double-click **`index.html`** in the repository root to open it in Chrome, Edge, or Firefox.
-2. Sign in with any of the demo accounts (Student `kriti16`, Faculty `rumneek24`, or Admin `doaa30`).
+2. Sign in with any of the demo accounts (Student `kriti16`, Faculty `raj24`, or Admin `doaa30`).
 3. You can browse courses, read lecture notes, upload solution files from your laptop, review submissions, and download attached documents — **100% locally with zero installation required!**
 
 ---
@@ -57,7 +57,7 @@ Click any role chip on the login page to automatically load demo credentials:
 | :--- | :--- | :--- | :--- |
 | **Student** (Kriti) | `kriti16` | `kri16` | View course notes, download slides, submit assignments with PC files, track grades & 75% attendance. |
 | **Student** (Lavdeep) | `lavdeep23` | `lav23` | Enrolled in DBMS (`UCS310`) and OS (`CS102`). |
-| **Faculty** (Prof. Rumneek) | `rumneek24` | `rum24` | Publish study materials with PC file dropzone, review student assignment submissions, grade work, save attendance. |
+| **Faculty** (Prof. Raj Sharma) | `raj24` | `raj24` | Publish study materials with PC file dropzone, review student assignment submissions, grade work, save attendance. |
 | **Admin** (System Administrator) | `doaa30` | `adm@123` | University accountability metrics, enrollment graph, student & faculty directories, course assignment. |
 
 ---

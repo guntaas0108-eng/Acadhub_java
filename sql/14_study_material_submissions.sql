@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS student_submission (
     title VARCHAR(150) NOT NULL,
     submission_text TEXT NOT NULL,
     file_url VARCHAR(255) NULL,
-    submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(30) DEFAULT 'Submitted',
     feedback TEXT NULL,
     PRIMARY KEY (submission_id),
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS student_submission (
     CONSTRAINT fk_sub_course FOREIGN KEY (course_code) REFERENCES course (course_code) ON DELETE CASCADE,
     CONSTRAINT fk_sub_student FOREIGN KEY (roll_no) REFERENCES student (roll_no) ON DELETE CASCADE,
     CONSTRAINT fk_sub_material FOREIGN KEY (material_id) REFERENCES study_material (material_id) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Sample initial submission for testing
 INSERT IGNORE INTO student_submission (submission_id, material_id, course_code, roll_no, title, submission_text, file_url, submitted_at, status, feedback)

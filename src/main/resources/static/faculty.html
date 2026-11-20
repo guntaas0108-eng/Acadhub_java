@@ -15,6 +15,24 @@
     box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
+  [data-theme="light"] .publish-box {
+    background: #FFFFFF !important;
+    border: 1px solid #E4E4E7 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  }
+  [data-theme="light"] .publish-box-head {
+    border-bottom: 1px solid #E4E4E7 !important;
+  }
+  [data-theme="light"] .publish-box-icon {
+    background: rgba(2, 132, 199, 0.10) !important;
+    color: #0284C7 !important;
+    border: 1px solid rgba(2, 132, 199, 0.25) !important;
+  }
+  [data-theme="light"] .publish-pill {
+    background: #EFF6FF !important;
+    border: 1px solid rgba(2, 132, 199, 0.25) !important;
+    color: #0284C7 !important;
+  }
   .publish-box-head {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
     flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
@@ -131,12 +149,12 @@
         <span>Home</span>
       </a>
       <a href="#tabAtt" class="athena-nav-link" onclick="window.switchFacultyTab&&window.switchFacultyTab('tabAtt', this);return false;">
-        <i data-i="users" class="nav-icon"></i>
-        <span>My Courses &amp; Roster</span>
-      </a>
-      <a href="#tabAtt" class="athena-nav-link" onclick="window.switchFacultyTab&&window.switchFacultyTab('tabAtt', this);return false;">
         <i data-i="cal" class="nav-icon"></i>
         <span>Mark Attendance</span>
+      </a>
+      <a href="#tabMarks" class="athena-nav-link" onclick="window.switchFacultyTab&&window.switchFacultyTab('tabMarks', this);return false;">
+        <i data-i="edit" class="nav-icon"></i>
+        <span>Enter Marks</span>
       </a>
       <a href="#tabAssess" class="athena-nav-link" onclick="window.switchFacultyTab&&window.switchFacultyTab('tabAssess', this);return false;">
         <i data-i="clip" class="nav-icon"></i>
@@ -250,11 +268,9 @@
             <div class="publish-box-title-wrap">
               <div class="publish-box-icon"><i data-i="award"></i></div>
               <div>
-                <h3 class="publish-box-title">Publish Course Assignment & Lab Work</h3>
-                <p class="publish-box-desc">Create assignments, homework problem sheets, or lab tasks from your PC. Accessible only to enrolled students.</p>
+                <h3 class="publish-box-title">Publish Assignment</h3>
               </div>
             </div>
-            <span class="publish-pill"><i data-i="shield"></i> Enrolled Students Scoped</span>
           </div>
 
           <div class="publish-form-body">
@@ -298,9 +314,9 @@
               <label for="asContent">Problem Statement & Instructions (Optional)</label>
             </div>
 
-            <!-- Row 4: Dedicated File Attachment Zone from Laptop / PC -->
+            <!-- Row 4: Dedicated File Attachment Zone -->
             <div class="upload-zone-wrap">
-              <div class="upload-zone-label"><i data-i="clip"></i> Attach Question Paper / Problem Sheet from PC / Laptop (Optional)</div>
+              <div class="upload-zone-label"><i data-i="clip"></i> Attach Question Paper / Sheet (Optional)</div>
 
               <!-- Hidden Real File Input -->
               <input type="file" id="asFileInput" style="display:none;" onchange="window.handleAssignmentFileSelect&&window.handleAssignmentFileSelect(this)">
@@ -311,11 +327,10 @@
                   <i data-i="upload"></i>
                 </div>
                 <div class="dropzone-text">
-                  <div class="dropzone-primary">Click to browse or drag & drop question paper from PC</div>
-                  <div class="dropzone-secondary">Supported: PDF, Word (DOCX), PowerPoint (PPTX), ZIP archives, Code files, Images (Up to 50MB)</div>
+                  <div class="dropzone-primary">Drop question paper here or click to browse</div>
                 </div>
                 <button type="button" class="dropzone-browse-btn" onclick="event.stopPropagation();document.getElementById('asFileInput').click()">
-                  <i data-i="file"></i> Browse from PC
+                  <i data-i="file"></i> Browse Files
                 </button>
               </div>
 
@@ -335,6 +350,17 @@
                   <i data-i="trash"></i> Remove
                 </button>
               </div>
+
+              <!-- Real-time Upload Progress Bar (Q8a) -->
+              <div class="upload-progress-wrap" id="asUploadProgress">
+                <div class="upload-progress-header">
+                  <span>Publishing Assignment File...</span>
+                  <span id="asProgressText">0%</span>
+                </div>
+                <div class="upload-progress-track">
+                  <div class="upload-progress-bar" id="asProgressBar"></div>
+                </div>
+              </div>
             </div>
 
             <!-- Row 5: Actions Bar -->
@@ -345,19 +371,12 @@
               <button class="btn ghost" type="button" onclick="window.resetAssignmentForm&&window.resetAssignmentForm()">
                 <i data-i="x"></i> Clear
               </button>
-              <div class="publish-status-hint">
-                <i data-i="info"></i> Instant publication to enrolled students for this course
-              </div>
             </div>
           </div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin:24px 0 14px;">
-          <div>
-            <h3 style="font-size:17px;font-weight:700;margin:0;"><i data-i="award"></i> Published Course Assignments & Lab Work</h3>
-            <span class="muted" style="font-size:12.5px;">Active assignments, homework, and lab tasks distributed to your students</span>
-          </div>
-          <span class="muted" style="font-size:12.5px;"><i data-i="shield"></i> Visible only to enrolled students</span>
+          <h3 style="font-size:17px;font-weight:700;margin:0;"><i data-i="award"></i> Published Assignments</h3>
         </div>
         <div class="materials-grid" id="facultyAssignmentsList"></div>
       </div>
@@ -370,11 +389,9 @@
             <div class="publish-box-title-wrap">
               <div class="publish-box-icon"><i data-i="book"></i></div>
               <div>
-                <h3 class="publish-box-title">Publish Course Study Material</h3>
-                <p class="publish-box-desc">Upload lecture notes, presentation slides, or reference documents from your PC. Accessible only to enrolled students.</p>
+                <h3 class="publish-box-title">Publish Study Material</h3>
               </div>
             </div>
-            <span class="publish-pill"><i data-i="shield"></i> Enrolled Students Scoped</span>
           </div>
 
           <div class="publish-form-body">
@@ -409,9 +426,9 @@
               <label for="smContent">Notes & Instructions (Optional)</label>
             </div>
 
-            <!-- Row 4: Dedicated File Attachment Zone from Laptop / PC -->
+            <!-- Row 4: Dedicated File Attachment Zone -->
             <div class="upload-zone-wrap">
-              <div class="upload-zone-label"><i data-i="clip"></i> Attach File from PC / Laptop (Optional)</div>
+              <div class="upload-zone-label"><i data-i="clip"></i> Attach File (Optional)</div>
 
               <!-- Hidden Real File Input -->
               <input type="file" id="smFileInput" style="display:none;" onchange="window.handleMaterialFileSelect&&window.handleMaterialFileSelect(this)">
@@ -422,11 +439,10 @@
                   <i data-i="upload"></i>
                 </div>
                 <div class="dropzone-text">
-                  <div class="dropzone-primary">Click to browse or drag & drop file from PC</div>
-                  <div class="dropzone-secondary">Supported: PDF, Word (DOCX), PowerPoint (PPTX), ZIP archives, Code files, Images (Up to 50MB)</div>
+                  <div class="dropzone-primary">Drop file here or click to browse</div>
                 </div>
                 <button type="button" class="dropzone-browse-btn" onclick="event.stopPropagation();document.getElementById('smFileInput').click()">
-                  <i data-i="file"></i> Browse from PC
+                  <i data-i="file"></i> Browse Files
                 </button>
               </div>
 
@@ -446,6 +462,17 @@
                   <i data-i="trash"></i> Remove
                 </button>
               </div>
+
+              <!-- Real-time Upload Progress Bar (Q8a) -->
+              <div class="upload-progress-wrap" id="smUploadProgress">
+                <div class="upload-progress-header">
+                  <span>Publishing Material File...</span>
+                  <span id="smProgressText">0%</span>
+                </div>
+                <div class="upload-progress-track">
+                  <div class="upload-progress-bar" id="smProgressBar"></div>
+                </div>
+              </div>
             </div>
 
             <!-- Row 5: Actions Bar -->
@@ -456,19 +483,12 @@
               <button class="btn ghost" type="button" onclick="window.resetMaterialForm&&window.resetMaterialForm()">
                 <i data-i="x"></i> Clear
               </button>
-              <div class="publish-status-hint">
-                <i data-i="info"></i> Instant publication to enrolled student library
-              </div>
             </div>
           </div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin:24px 0 14px;">
-          <div>
-            <h3 style="font-size:17px;font-weight:700;margin:0;"><i data-i="book"></i> Published Course Material Library</h3>
-            <span class="muted" style="font-size:12.5px;">All study materials, slides, and files published for your courses</span>
-          </div>
-          <span class="muted" style="font-size:12.5px;"><i data-i="shield"></i> Visible only to enrolled students</span>
+          <h3 style="font-size:17px;font-weight:700;margin:0;"><i data-i="book"></i> Study Materials</h3>
         </div>
         <div class="materials-grid" id="facultyMaterialsList"></div>
       </div>
@@ -477,8 +497,7 @@
       <div class="tab-panel" data-group="fac" id="tabSubmissions">
         <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;">
           <div>
-            <h2 style="margin-bottom:6px;"><i data-i="clip"></i>Student Submissions & Assignments</h2>
-            <p class="muted">Review work sent by students enrolled in your courses.</p>
+            <h2 style="margin-bottom:6px;"><i data-i="clip"></i>Student Submissions</h2>
           </div>
           <button class="btn" type="button" onclick="window.loadFacultySubmissions&&window.loadFacultySubmissions()"><i data-i="search"></i>Refresh In-box</button>
         </div>

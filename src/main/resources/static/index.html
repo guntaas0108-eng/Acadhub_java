@@ -172,8 +172,254 @@ border-radius:15px;font-size:23px;margin-bottom:17px;
 background:#14b8a61c;border:1px solid #14b8a644;
 }
 .role ul{list-style:none;padding:0;margin:17px 0 0;display:grid;gap:9px;color:#b7cbd1;font-size:11px}
-.role li:before{content:'✓';color:#5eead4;font-weight:900;margin-right:9px}
+.role li{display:flex;align-items:center;gap:8px}
+.role li:before{content:'';width:6px;height:6px;border-radius:50%;background:#14b8a6;flex-shrink:0}
 .role-link{display:inline-block;margin-top:19px;color:#5eead4;font-size:11px;font-weight:800}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:all .2s ease;
+}
+.theme-toggle:hover{background:rgba(255,255,255,.1);border-color:var(--teal)}
+.theme-toggle svg{width:18px;height:18px}
+[data-theme="dark"] .theme-toggle svg:nth-child(2){display:none}
+[data-theme="light"] .theme-toggle svg:nth-child(1){display:none}
+
+/* HIGH CONTRAST MODERN LIGHT THEME */
+[data-theme="light"] {
+  --bg: #EEF2F6;
+  --panel: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --teal: #0D9488;
+  --sky: #0284C7;
+  --violet: #2563EB;
+  --line: #CBD5E1;
+  --grad: linear-gradient(135deg, #0284C7, #2563EB);
+}
+[data-theme="light"] body:before {
+  display: none !important;
+}
+[data-theme="light"] body {
+  background: #EEF2F6 !important;
+  color: #0F172A !important;
+}
+[data-theme="light"] .stars {
+  display: none !important;
+}
+[data-theme="light"] .nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+}
+[data-theme="light"] .brand {
+  color: #0F172A !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] .logo {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
+}
+[data-theme="light"] .navlinks {
+  color: #334155 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .navlinks a:hover {
+  color: #0284C7 !important;
+}
+[data-theme="light"] .term {
+  color: #0284C7 !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #E0F2FE !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .btn {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+[data-theme="light"] .btn:hover {
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45) !important;
+}
+[data-theme="light"] .btn-outline {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0284C7 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+[data-theme="light"] .btn-outline:hover {
+  background: #F1F5F9 !important;
+  border-color: #94A3B8 !important;
+}
+[data-theme="light"] .menu {
+  color: #0F172A !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+}
+[data-theme="light"] .hero h1 {
+  color: #0F172A !important;
+}
+[data-theme="light"] .hero p {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+[data-theme="light"] .hero b {
+  color: #0F172A !important;
+}
+[data-theme="light"] .eyebrow {
+  background: #E0F2FE !important;
+  border: 1.5px solid #BAE6FD !important;
+  color: #0284C7 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .pulse {
+  background: #0284C7 !important;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.6) !important;
+}
+[data-theme="light"] .gradient {
+  background: linear-gradient(100deg, #0F172A 20%, #0284C7 65%, #2563EB 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
+[data-theme="light"] .trust {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .trustline {
+  background: #0284C7 !important;
+}
+[data-theme="light"] .orbit {
+  display: none !important;
+}
+[data-theme="light"] .visual {
+  position: relative !important;
+}
+[data-theme="light"] .dashboard {
+  transform: none !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(15, 23, 42, 0.04) !important;
+  border-radius: 20px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+[data-theme="light"] .dash-top {
+  border-bottom: 1.5px solid #E2E8F0 !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+}
+[data-theme="light"] .dash-title {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .live {
+  color: #0284C7 !important;
+  background: #E0F2FE !important;
+  border: 1.5px solid #BAE6FD !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .metric {
+  background: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+}
+[data-theme="light"] .metric strong {
+  color: #0F172A !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] .metric small {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .metric em {
+  color: #0284C7 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .progress {
+  background: #CBD5E1 !important;
+}
+[data-theme="light"] .progress i {
+  background: linear-gradient(90deg, #0284C7, #2563EB) !important;
+}
+[data-theme="light"] .feature,
+[data-theme="light"] .role {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 18px !important;
+}
+[data-theme="light"] .feature:hover,
+[data-theme="light"] .role:hover {
+  border-color: #94A3B8 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
+  transform: translateY(-3px) !important;
+}
+[data-theme="light"] .feature-icon,
+[data-theme="light"] .role-icon {
+  background: #E0F2FE !important;
+  border: 1.5px solid #BAE6FD !important;
+  color: #0284C7 !important;
+}
+[data-theme="light"] .feature h3,
+[data-theme="light"] .role h3 {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .feature p,
+[data-theme="light"] .role p {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+[data-theme="light"] .role ul {
+  color: #1E293B !important;
+  font-weight: 600 !important;
+}
+[data-theme="light"] .role li:before {
+  background: #0284C7 !important;
+}
+[data-theme="light"] .role-link {
+  color: #0284C7 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .simplebox {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08) !important;
+  border-radius: 22px !important;
+}
+[data-theme="light"] .simplebox h2 {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .simplebox p {
+  color: #475569 !important;
+}
+[data-theme="light"] .footer {
+  border-top: 1.5px solid #CBD5E1 !important;
+  color: #475569 !important;
+  background: #FFFFFF !important;
+}
+[data-theme="light"] .footer b {
+  color: #0F172A !important;
+}
+[data-theme="light"] .theme-toggle {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+[data-theme="light"] .theme-toggle:hover {
+  background: #F1F5F9 !important;
+  border-color: #0284C7 !important;
+}
+
 
 /* FINAL SECTION */
 .simple{padding-top:30px}
@@ -242,8 +488,9 @@ flex-direction:column;
 </nav>
 <div class="navright">
 <span class="term">● &nbsp;ACADEMIC HUB · 2026</span>
-<a class="btn" href="login.html">Sign in ↗</a>
-<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Theme (T)"><i data-i="moon"></i><i data-i="sun"></i></button>
+<a class="btn" href="login.html" id="navActionBtn">Sign in →</a>
+<button class="menu" id="menuBtn" aria-label="Open navigation"><i data-i="menu"></i></button>
 </div>
 </header>
 
@@ -252,31 +499,26 @@ flex-direction:column;
 <!-- HERO -->
 <section class="hero">
 <div>
-<div class="eyebrow"><span class="pulse"></span> One platform. Your entire academic life.</div>
+<div class="eyebrow"><span class="pulse"></span> Academic Management</div>
 
-<h1>Make campus life<br><span class="gradient">a little simpler.</span></h1>
+<h1>Campus life,<br><span class="gradient">simplified.</span></h1>
 
 <p>
-Meet <b style="color:#eaf7f8">AcadHub</b> — your easy-to-use academic companion.
-Keep track of attendance, check your CGPA, access study material
-and manage your enrolled courses, all in one simple place.
+Attendance, grades, and coursework together in one clean, unified workspace.
 </p>
 
 <div class="hero-actions">
-<a class="btn" href="login.html">Get started →</a>
-<a class="btn btn-outline" href="#features">Explore features ↓</a>
+<a class="btn" href="login.html">Get started &rarr;</a>
+<a class="btn btn-outline" href="#features">Explore features &darr;</a>
+</div>
 </div>
 
-<div class="trust"><span class="trustline"></span>Designed for students, faculty and administrators</div>
-</div>
-
-<!-- ORIGINAL ORBITAL DASHBOARD GRAPHICS -->
+<!-- DASHBOARD GRAPHIC -->
 <div class="visual">
-<div class="orbit"></div>
 <div class="dashboard">
 <div class="dash-top">
-<div class="dash-title">Your academic overview</div>
-<span class="live">● LIVE OVERVIEW</span>
+<div class="dash-title">Academic Overview</div>
+<span class="live">&bull; Live</span>
 </div>
 
 <div class="dash-grid">
@@ -287,69 +529,45 @@ and manage your enrolled courses, all in one simple place.
 </div>
 <div class="metric">
 <small>Current CGPA</small>
-<strong>8.9</strong><em>↗</em>
+<strong>8.9</strong><em>&nearr;</em>
 <div class="progress"><i style="width:89%"></i></div>
 </div>
 <div class="metric">
 <small>Enrolled courses</small>
-<strong>06</strong><em>Courses</em>
+<strong>06</strong><em>Active</em>
 </div>
 <div class="metric">
 <small>Study resources</small>
 <strong>24</strong><em>Available</em>
 </div>
 </div>
-
-<div style="font-size:9px;color:#6f929d;text-align:center;margin-top:13px">
-A simple preview of what your academic space can bring together
-</div>
 </div>
 </div>
 </section>
 
-<!-- FEATURES: NO TIMETABLE OR UPDATES -->
+<!-- 3 CORE PILLARS -->
 <section class="section" id="features">
 <div class="section-head">
-<div class="kicker">Everything in one place</div>
-<h2>Your academics, <span class="gradient">without the hassle.</span></h2>
-<p>No need to jump between different places for everyday academic information. Find the essentials you need through one simple platform.</p>
+<h2>Core Capabilities</h2>
 </div>
 
 <div class="features">
 <article class="feature">
-<div class="feature-icon">◷</div>
-<h3>Attendance Tracking</h3>
-<p>Check your attendance subject-wise and keep an eye on your attendance record.</p>
+<div class="feature-icon"><i data-i="award"></i></div>
+<h3>Academic Tracking</h3>
+<p>Monitor real-time course attendance, assessment marks, and cumulative CGPA progress.</p>
 </article>
 
 <article class="feature">
-<div class="feature-icon">▥</div>
-<h3>CGPA & Grades</h3>
-<p>View your academic performance, grades and CGPA information in one place.</p>
+<div class="feature-icon"><i data-i="book"></i></div>
+<h3>Course Hub</h3>
+<p>Access shared lecture notes, presentation slides, and submit assignments directly.</p>
 </article>
 
 <article class="feature">
-<div class="feature-icon">▤</div>
-<h3>Study Material</h3>
-<p>Access notes, learning resources and subject-related study material shared with you.</p>
-</article>
-
-<article class="feature">
-<div class="feature-icon">▦</div>
-<h3>Courses & Subjects</h3>
-<p>See the courses you are enrolled in and keep your academic information organised.</p>
-</article>
-
-<article class="feature">
-<div class="feature-icon">▣</div>
-<h3>Academic Records</h3>
-<p>Find your important academic details and records together in one convenient place.</p>
-</article>
-
-<article class="feature">
-<div class="feature-icon">◎</div>
-<h3>One Student Portal</h3>
-<p>A clear, easy-to-use space to find your essential academic details without clutter.</p>
+<div class="feature-icon"><i data-i="bell"></i></div>
+<h3>Campus Notices</h3>
+<p>Stay informed with official broadcast notices and departmental updates in real time.</p>
 </article>
 </div>
 </section>
@@ -357,46 +575,29 @@ A simple preview of what your academic space can bring together
 <!-- THREE PORTALS -->
 <section class="section" id="portals">
 <div class="section-head">
-<div class="kicker">Three connected portals</div>
-<h2>One hub. <span class="gradient">Three roles.</span></h2>
-<p>AcadHub brings students, faculty and administrators onto the same academic platform, with a portal for each role.</p>
+<h2>Portals</h2>
 </div>
 
 <div class="roles">
 <article class="role">
-<div class="role-icon">🎓</div>
+<div class="role-icon"><i data-i="cap"></i></div>
 <h3>Student Portal</h3>
-<p>Your everyday academic space. Quickly find the information and resources you need as a student.</p>
-<ul>
-<li>Attendance and CGPA</li>
-<li>Study material and courses</li>
-<li>Academic records</li>
-</ul>
-<a class="role-link" href="login.html">Enter student portal →</a>
+<p>Check subject attendance, download lecture materials, view grades, and turn in coursework.</p>
+<a class="role-link" href="login.html">Sign in &rarr;</a>
 </article>
 
 <article class="role">
-<div class="role-icon">📘</div>
+<div class="role-icon"><i data-i="users"></i></div>
 <h3>Faculty Portal</h3>
-<p>A dedicated space for faculty to manage their academic responsibilities and student-related information.</p>
-<ul>
-<li>Manage classes and courses</li>
-<li>Share study resources</li>
-<li>Attendance and student records</li>
-</ul>
-<a class="role-link" href="login.html">Enter faculty portal →</a>
+<p>Record daily attendance, evaluate assignments, post study materials, and enter exam marks.</p>
+<a class="role-link" href="login.html">Sign in &rarr;</a>
 </article>
 
 <article class="role">
-<div class="role-icon">🛡️</div>
+<div class="role-icon"><i data-i="shield"></i></div>
 <h3>Admin Portal</h3>
-<p>A central space for administrators to oversee platform information and academic operations.</p>
-<ul>
-<li>Manage student and faculty records</li>
-<li>Course and portal management</li>
-<li>Academic information overview</li>
-</ul>
-<a class="role-link" href="login.html">Enter admin portal →</a>
+<p>Manage campus user accounts, oversee course offerings, map faculty rosters, and review audit logs.</p>
+<a class="role-link" href="login.html">Sign in &rarr;</a>
 </article>
 </div>
 </section>
@@ -404,35 +605,50 @@ A simple preview of what your academic space can bring together
 <!-- FINAL CTA -->
 <section class="section simple" id="about">
 <div class="simplebox">
-<div>
-<div class="kicker">Less searching. More learning.</div>
-<h2>Ready to make academics easier?</h2>
-<p>Sign in to your AcadHub portal and get to the things that matter.</p>
-</div>
-<a class="btn" href="login.html">Continue to AcadHub →</a>
+<h2>Ready to get started?</h2>
+<a class="btn" href="login.html">Continue to Portal &rarr;</a>
 </div>
 </section>
 
 </main>
 
 <footer class="footer">
-<span><b>AcadHub</b> · Your academic life, simplified.</span>
-<span>Student · Faculty · Admin &nbsp; | &nbsp; © 2026 AcadHub</span>
+<span><b>AcadHub</b> &middot; Academic Management Platform</span>
+<span>&copy; 2026 AcadHub</span>
 </footer>
 
+<script src="ui.js"></script>
 <script>
 const menuBtn=document.getElementById('menuBtn');
 const navLinks=document.getElementById('navLinks');
 
-menuBtn.addEventListener('click',()=>{
-navLinks.classList.toggle('open');
-});
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click',()=>{
+    navLinks.classList.toggle('open');
+  });
 
-navLinks.querySelectorAll('a').forEach(link=>{
-link.addEventListener('click',()=>{
-navLinks.classList.remove('open');
-});
-});
+  navLinks.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>{
+      navLinks.classList.remove('open');
+    });
+  });
+}
+
+// Auth Guard: If already logged in, adapt CTAs to go directly to dashboard (Q9a)
+try {
+  const raw = sessionStorage.getItem('acadhub_user') || localStorage.getItem('acadhub_user');
+  if (raw) {
+    const u = JSON.parse(raw);
+    if (u && u.role) {
+      const r = String(u.role).toLowerCase();
+      const target = r.includes('admin') ? 'admin.html' : r.includes('faculty') ? 'faculty.html' : 'student.html';
+      const navBtn = document.getElementById('navActionBtn');
+      if (navBtn) { navBtn.textContent = 'Dashboard →'; navBtn.href = target; }
+      const heroBtn = document.querySelector('.hero-actions .btn');
+      if (heroBtn) { heroBtn.textContent = 'Go to Dashboard →'; heroBtn.href = target; }
+    }
+  }
+} catch (e) {}
 </script>
 </body>
 </html>

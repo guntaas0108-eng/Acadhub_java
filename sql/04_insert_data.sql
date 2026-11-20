@@ -6,7 +6,7 @@ INSERT INTO USERS
 VALUES
 (1,'Kriti','kriti16','kri16','Student','9876501001'),
 (2,'Lavdeep','lavdeep23','lav23','Student','9876501002'),
-(3,'Rumneek','rumneek24','rum24','Faculty','9876501003'),
+(3,'Prof. Raj Sharma','raj24','raj24','Faculty','9876501003'),
 (4,'Aman','aman10','ama10','Student','9876501004'),
 (5,'Simran','sim90','ravi90','Student','9876501005'),
 (6,'Raj','raj19','pass12903','Faculty','9876501006'),

@@ -4,6 +4,7 @@
 -- for Total Accountability and Visual Enrollment Graphs
 -- -------------------------------------------------------------
 USE acadhub_java;
+SET FOREIGN_KEY_CHECKS = 0;
 
 -- 1. Insert Additional Faculty & Admin Users
 INSERT IGNORE INTO USERS (user_id, name, username, password, role, phone) VALUES
@@ -83,3 +84,5 @@ INSERT IGNORE INTO ATTENDANCE (attendance_id, roll_no, course_code, attendance_d
 (107, 1024030199, 'CS102', '2026-10-29', 'Present'),
 (108, 1024030108, 'CS102', '2026-10-28', 'Present'),
 (109, 1024030108, 'CS102', '2026-10-29', 'Present');
+
+SET FOREIGN_KEY_CHECKS = 1;

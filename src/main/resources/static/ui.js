@@ -262,25 +262,62 @@
     });
   }
 
-  /* ---------- command palette (Ctrl/Cmd+K or /) ---------- */
+  /* ---------- universal search & command palette (Ctrl/Cmd+K) ---------- */
   function initPalette() {
     const el = document.createElement('div'); el.className = 'palette';
-    el.innerHTML = `<div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-in">${icon('search')}<input placeholder="Type a command or search…" aria-label="Search commands"><kbd>Esc</kbd></div><ul class="pal-list"></ul></div>`;
+    el.innerHTML = `<div class="pal-box" role="dialog" aria-modal="true" aria-label="Universal Search & Command Palette"><div class="pal-in">${icon('search')}<input placeholder="Search pages, modules, services, commands…" aria-label="Universal Search"><kbd>Esc</kbd></div><ul class="pal-list"></ul></div>`;
     document.body.appendChild(el);
     const input = $('input', el), list = $('.pal-list', el);
     let cmds = [], shown = [], idx = 0;
     const build = () => {
       cmds = [];
-      $$('.nav a').forEach(a => cmds.push({ t: 'Go to ' + a.textContent.trim(), i: 'arrow', run: () => { location.href = a.href; } }));
-      $$('[data-tab]').forEach(b => cmds.push({ t: 'Open ' + b.textContent.trim() + ' tab', i: 'plus', run: () => { b.click(); b.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }));
-      cmds.push({ t: 'Toggle light / dark theme', i: 'moon', k: 'T', run: () => toggleTheme() });
-      cmds.push({ t: 'Print this page', i: 'printer', run: () => print() });
-      cmds.push({ t: 'Sign out', i: 'logout', run: () => { if (typeof window.logout === 'function') window.logout(); else location.href = 'index.html'; } });
+      // 1. Sidebar Athena Nav Links
+      $$('.athena-nav-link').forEach(a => {
+        const text = a.textContent.trim();
+        if (text) {
+          cmds.push({
+            t: text,
+            i: 'arrow',
+            sub: 'Navigate to section',
+            run: () => { a.click(); }
+          });
+        }
+      });
+      // 2. Tab Panels
+      $$('.seg button[data-tab]').forEach(b => {
+        const text = b.textContent.trim();
+        if (text) {
+          cmds.push({
+            t: 'Tab: ' + text,
+            i: 'plus',
+            sub: 'Switch view panel',
+            run: () => { b.click(); b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          });
+        }
+      });
+      // 3. System Actions
+      cmds.push({ t: 'Toggle Light / Dark Theme', i: 'moon', k: 'T', sub: 'Appearance', run: () => toggleTheme() });
+      cmds.push({ t: 'Print Current View', i: 'printer', k: 'P', sub: 'Action', run: () => print() });
+      cmds.push({ t: 'Sign Out of AcadHub', i: 'logout', sub: 'Account', run: () => { if (typeof window.logout === 'function') window.logout(); else location.href = 'index.html'; } });
     };
     const render = () => {
       const q = input.value.trim().toLowerCase();
-      shown = cmds.filter(c => c.t.toLowerCase().includes(q)); idx = Math.min(idx, Math.max(0, shown.length - 1));
-      list.innerHTML = shown.length ? shown.map((c, n) => `<li class="${n === idx ? 'sel' : ''}" data-n="${n}">${icon(c.i)}<span>${esc(c.t)}</span>${c.k ? `<kbd>${c.k}</kbd>` : ''}</li>`).join('') : '<li class="pal-none">No matching commands</li>';
+      shown = cmds.filter(c => c.t.toLowerCase().includes(q) || (c.sub && c.sub.toLowerCase().includes(q)));
+      idx = Math.min(idx, Math.max(0, shown.length - 1));
+      list.innerHTML = shown.length
+        ? shown.map((c, n) => `
+            <li class="${n === idx ? 'sel' : ''}" data-n="${n}" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                ${icon(c.i)}
+                <div>
+                  <div style="font-weight:700;font-size:13.5px;">${esc(c.t)}</div>
+                  ${c.sub ? `<div style="font-size:11px;color:var(--muted);">${esc(c.sub)}</div>` : ''}
+                </div>
+              </div>
+              ${c.k ? `<kbd style="font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid var(--border);">${c.k}</kbd>` : ''}
+            </li>
+          `).join('')
+        : '<li class="pal-none" style="padding:16px;text-align:center;color:var(--muted);font-size:13px;">No matching results found</li>';
     };
     const open = () => { build(); input.value = ''; idx = 0; render(); el.classList.add('open'); setTimeout(() => input.focus(), 30); };
     const close = () => el.classList.remove('open');
@@ -297,6 +334,30 @@
     $$('[data-open-palette]').forEach(b => b.addEventListener('click', open));
     return { open, close, toggle: () => (el.classList.contains('open') ? close() : open()) };
   }
+
+  /* ---------- real-time upload with progress helper ---------- */
+  window.uploadWithProgress = function (url, formData, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', url, true);
+      xhr.upload.onprogress = e => {
+        if (e.lengthComputable && typeof onProgress === 'function') {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          onProgress(pct, e.loaded, e.total);
+        }
+      };
+      xhr.onload = () => {
+        try {
+          const data = JSON.parse(xhr.responseText || '{}');
+          resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data });
+        } catch (err) {
+          resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data: {} });
+        }
+      };
+      xhr.onerror = () => reject(new Error('Network error during file upload'));
+      xhr.send(formData);
+    });
+  };
 
   /* ---------- greeting + clock ---------- */
   function greet() {

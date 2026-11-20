@@ -51,7 +51,7 @@
       file_name: 'UCS310_Lab4_Trigger_Specification.pdf',
       file_size: '1.8 MB',
       submissions_count: 1,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     },
     {
       material_id: 10,
@@ -64,7 +64,7 @@
       file_name: 'CS310_Unit5_Indexing_Slides.pdf',
       file_size: '48 B',
       submissions_count: 1,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     },
     {
       material_id: 5,
@@ -77,7 +77,7 @@
       file_name: 'Unit4_BPlus_Trees_Guide.pdf',
       file_size: '1.8 MB',
       submissions_count: 1,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     },
     {
       material_id: 4,
@@ -90,7 +90,7 @@
       file_name: 'ER_Diagrams_Reference_Slides.pdf',
       file_size: '2.4 MB',
       submissions_count: 0,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     },
     {
       material_id: 2,
@@ -103,7 +103,7 @@
       file_name: 'SQL_Joins_Cheatsheet.pdf',
       file_size: '950 KB',
       submissions_count: 0,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     },
     {
       material_id: 1,
@@ -116,7 +116,7 @@
       file_name: 'Normalization_1NF_2NF_3NF_Guide.pdf',
       file_size: '1.2 MB',
       submissions_count: 1,
-      faculty_name: 'Dr. Rumneek Kaur'
+      faculty_name: 'Prof. Raj Sharma'
     }
   ];
 
@@ -248,7 +248,7 @@
     pill.className = 'acadhub-mode-pill ' + (isLive ? 'live' : 'standalone');
     pill.innerHTML = isLive
       ? '<span class="dot"></span><span>AcadHub Live · Backend Connected</span>'
-      : '<span class="dot"></span><span>⚡ Standalone Mode · Zero Setup Active</span>';
+      : '<span class="dot"></span><span>Standalone Mode · Zero Setup Active</span>';
   }
 
   // ---------- Generic API Callers with Offline Fallback ----------
@@ -356,7 +356,7 @@
       if (!u) {
         const p = document.body.dataset.page;
         if (p === 'student') u = { name: 'Kriti Sharma', role: 'Student', username: 'kriti16', roll_no: 102403111 };
-        else if (p === 'faculty') u = { name: 'Dr. Rumneek Kaur', role: 'Faculty', username: 'rumneek24', faculty_id: 1 };
+        else if (p === 'faculty') u = { name: 'Prof. Raj Sharma', role: 'Faculty', username: 'raj24', faculty_id: 1 };
         else if (p === 'admin') u = { name: 'Dean of Academic Affairs', role: 'Admin', username: 'doaa30', user_id: 3 };
         else u = { name: 'Kriti Sharma', role: 'Student', username: 'kriti16' };
       }
@@ -410,24 +410,24 @@
     if (url.includes('/api/admin/announcements')) {
       return [
         { announcement_id: 1, title: 'Mid-Semester Examination Schedule Published', category: 'Exam', author: 'Dean of Academic Affairs', posted_at: '2026-11-05 09:00:00', content: 'The mid-term examination timetable for Term 2026 is published and visible on the timetable board.' },
-        { announcement_id: 2, title: 'Guest Lecture on Distributed Systems', category: 'Academic', author: 'Dr. Rumneek Kaur', posted_at: '2026-11-04 14:00:00', content: 'Special session on Concurrency Control and Two-Phase Commit protocols in Hall A-101.' },
+        { announcement_id: 2, title: 'Guest Lecture on Distributed Systems', category: 'Academic', author: 'Prof. Raj Sharma', posted_at: '2026-11-04 14:00:00', content: 'Special session on Concurrency Control and Two-Phase Commit protocols in Hall A-101.' },
         { announcement_id: 3, title: 'Library Book Return & Digital Repository Access', category: 'Notice', author: 'Library Services', posted_at: '2026-11-03 10:00:00', content: 'Students are advised to renew or return overdue physical copies before the weekend.' }
       ];
     }
 
     if (url.includes('/api/admin/timetables')) {
       return [
-        { timetable_id: 1, course_code: 'UCS310', course_name: 'Database Management Systems', day_of_week: 'Wednesday', start_time: '09:00 AM', end_time: '10:50 AM', room: 'Hall A-101', faculty_name: 'Dr. Rumneek Kaur' },
-        { timetable_id: 2, course_code: 'UCS520', course_name: 'Computer Networks', day_of_week: 'Thursday', start_time: '11:00 AM', end_time: '12:40 PM', room: 'Hall B-204', faculty_name: 'Dr. Rumneek Kaur' },
+        { timetable_id: 1, course_code: 'UCS310', course_name: 'Database Management Systems', day_of_week: 'Wednesday', start_time: '09:00 AM', end_time: '10:50 AM', room: 'Hall A-101', faculty_name: 'Prof. Raj Sharma' },
+        { timetable_id: 2, course_code: 'UCS520', course_name: 'Computer Networks', day_of_week: 'Thursday', start_time: '11:00 AM', end_time: '12:40 PM', room: 'Hall B-204', faculty_name: 'Prof. Raj Sharma' },
         { timetable_id: 3, course_code: 'UCS503', course_name: 'Software Engineering', day_of_week: 'Friday', start_time: '02:00 PM', end_time: '03:40 PM', room: 'Lab 4', faculty_name: 'Prof. Amit Sharma' }
       ];
     }
 
     if (url.includes('/api/admin/audit-logs')) {
       return [
-        { log_id: 104, created_at: '2026-11-05 12:20:14', username: 'rumneek24', action: 'GRADE_SUBMISSION', details: 'Graded submission #1 for student 102403111 (19 / 20)' },
+        { log_id: 104, created_at: '2026-11-05 12:20:14', username: 'raj24', action: 'GRADE_SUBMISSION', details: 'Graded submission #1 for student 102403111 (19 / 20)' },
         { log_id: 103, created_at: '2026-11-05 12:15:30', username: 'kriti16', action: 'SUBMIT_ASSIGNMENT', details: 'Submitted solution file for Assignment 1 (UCS310)' },
-        { log_id: 102, created_at: '2026-11-05 12:10:00', username: 'rumneek24', action: 'CREATE_ASSESSMENT', details: 'Published Assignment 1: B+ Trees & Indexing for UCS310' },
+        { log_id: 102, created_at: '2026-11-05 12:10:00', username: 'raj24', action: 'CREATE_ASSESSMENT', details: 'Published Assignment 1: B+ Trees & Indexing for UCS310' },
         { log_id: 101, created_at: '2026-11-05 11:45:00', username: 'doaa30', action: 'PUBLISH_ANNOUNCEMENT', details: 'Broadcasted Mid-Semester Exam Schedule announcement' }
       ];
     }
@@ -493,24 +493,24 @@
         summary: { total_students: 9, total_faculty: 4, total_courses: 5, total_enrollments: 17 },
         stats: { total_students: 9, total_faculty: 4, total_courses: 5, total_enrollments: 17 },
         enrollmentGraph: [
-          { course_code: 'UCS310', course_name: 'Database Management Systems', credits: 4, semester: 6, enrolled_students: 8, faculty_names: 'Dr. Rumneek Kaur' },
-          { course_code: 'UCS520', course_name: 'Computer Networks', credits: 4, semester: 6, enrolled_students: 5, faculty_names: 'Dr. Rumneek Kaur' },
+          { course_code: 'UCS310', course_name: 'Database Management Systems', credits: 4, semester: 6, enrolled_students: 8, faculty_names: 'Prof. Raj Sharma' },
+          { course_code: 'UCS520', course_name: 'Computer Networks', credits: 4, semester: 6, enrolled_students: 5, faculty_names: 'Prof. Raj Sharma' },
           { course_code: 'UCS503', course_name: 'Software Engineering', credits: 3, semester: 6, enrolled_students: 4, faculty_names: 'Unassigned' }
         ],
         accountabilityMatrix: [
-          { course_code: 'UCS310', course_name: 'Database Management Systems', credits: 4, semester: 6, enrolled_count: 8, faculty_names: 'Dr. Rumneek Kaur', enrolled_students_list: 'Kriti Sharma (Roll: 102403111); Lavdeep (Roll: 1024030107); Aarav Patel (Roll: 1024030101)' },
-          { course_code: 'UCS520', course_name: 'Computer Networks', credits: 4, semester: 6, enrolled_count: 5, faculty_names: 'Dr. Rumneek Kaur', enrolled_students_list: 'Kriti Sharma (Roll: 102403111); Priya Singh (Roll: 1024030102)' },
+          { course_code: 'UCS310', course_name: 'Database Management Systems', credits: 4, semester: 6, enrolled_count: 8, faculty_names: 'Prof. Raj Sharma', enrolled_students_list: 'Kriti Sharma (Roll: 102403111); Lavdeep (Roll: 1024030107); Aarav Patel (Roll: 1024030101)' },
+          { course_code: 'UCS520', course_name: 'Computer Networks', credits: 4, semester: 6, enrolled_count: 5, faculty_names: 'Prof. Raj Sharma', enrolled_students_list: 'Kriti Sharma (Roll: 102403111); Priya Singh (Roll: 1024030102)' },
           { course_code: 'UCS503', course_name: 'Software Engineering', credits: 3, semester: 6, enrolled_count: 4, faculty_names: 'Unassigned', enrolled_students_list: 'Kriti Sharma (Roll: 102403111); Rohan Verma (Roll: 1024030103)' }
         ],
         facultyAccountability: [
-          { faculty_id: 1, faculty_name: 'Dr. Rumneek Kaur', username: 'rumneek24', designation: 'Associate Professor', department: 'CSE', courses_taught: 'UCS310, UCS520', total_students_mentored: 8 }
+          { faculty_id: 1, faculty_name: 'Prof. Raj Sharma', username: 'raj24', designation: 'Associate Professor', department: 'CSE', courses_taught: 'UCS310, UCS520', total_students_mentored: 8 }
         ],
         atRisk: [
           { roll_no: 1024030105, name: 'Rahul Sharma', student_name: 'Rahul Sharma', course_code: 'UCS310', attendance_pct: 64.0, avg_marks: 52.0 }
         ],
         users: [
           { user_id: 1, username: 'kriti16', name: 'Kriti Sharma', role: 'Student', phone: '9876543210' },
-          { user_id: 2, username: 'rumneek24', name: 'Dr. Rumneek Kaur', role: 'Faculty', phone: '9876543211' },
+          { user_id: 2, username: 'raj24', name: 'Prof. Raj Sharma', role: 'Faculty', phone: '9876543211' },
           { user_id: 3, username: 'doaa30', name: 'Dean of Academic Affairs', role: 'Admin', phone: '9876543212' }
         ]
       };
@@ -527,11 +527,11 @@
           { roll_no: 1024030107, name: 'Lavdeep' }
         ],
         faculty: [
-          { faculty_id: 1, name: 'Dr. Rumneek Kaur' }
+          { faculty_id: 1, name: 'Prof. Raj Sharma' }
         ],
         users: [
           { user_id: 1, username: 'kriti16', name: 'Kriti Sharma', role: 'Student' },
-          { user_id: 2, username: 'rumneek24', name: 'Dr. Rumneek Kaur', role: 'Faculty' },
+          { user_id: 2, username: 'raj24', name: 'Prof. Raj Sharma', role: 'Faculty' },
           { user_id: 3, username: 'doaa30', name: 'Dean of Academic Affairs', role: 'Admin' }
         ]
       };
@@ -545,9 +545,12 @@
       const u = (body && body.username || '').toLowerCase();
       let role = 'Student';
       let name = 'Kriti Sharma';
-      if (u.includes('rum') || u.includes('fac')) {
+      if (u.includes('raj') || u.includes('fac') || u.includes('rum')) {
         role = 'Faculty';
-        name = 'Dr. Rumneek Kaur';
+        name = 'Prof. Raj Sharma';
+      } else if (u.includes('adm') || u.includes('doaa')) {
+        role = 'Faculty';
+        name = 'Prof. Raj Sharma';
       } else if (u.includes('adm') || u.includes('doaa')) {
         role = 'Admin';
         name = 'Dean of Academic Affairs';
@@ -652,7 +655,7 @@
               submissions_count: 0,
               due_date: dueDate,
               max_marks: maxMarks,
-              faculty_name: 'Dr. Rumneek Kaur'
+              faculty_name: 'Prof. Raj Sharma'
             };
             mats.unshift(newMat);
             saveLocalMaterials(mats);
@@ -674,7 +677,7 @@
             submissions_count: 0,
             due_date: dueDate,
             max_marks: maxMarks,
-            faculty_name: 'Dr. Rumneek Kaur'
+            faculty_name: 'Prof. Raj Sharma'
           };
           mats.unshift(newMat);
           saveLocalMaterials(mats);
@@ -936,11 +939,11 @@
   });
 
   // ============================================================
-  //   1. LOGIN PAGE (index.html)
+  //   1. LOGIN PAGE (login.html)
   // ============================================================
   const DEMO_ACCOUNTS = {
     STUDENT: { u: 'kriti16', p: 'kri16' },
-    FACULTY: { u: 'rumneek24', p: 'rum24' },
+    FACULTY: { u: 'raj24', p: 'raj24' },
     ADMIN:   { u: 'doaa30', p: 'adm@123' }
   };
 
@@ -948,22 +951,33 @@
     const form = $('loginForm');
     if (!form) return;
 
+    // Client-side auth guard: auto-redirect active sessions (Q9a)
+    whoami().then(user => {
+      if (user && user.role) {
+        const r = (user.role || '').toLowerCase();
+        if (r === 'admin') window.location.replace('admin.html');
+        else if (r === 'faculty') window.location.replace('faculty.html');
+        else if (r === 'student') window.location.replace('student.html');
+      }
+    }).catch(() => {});
+
     const uInput = $('username');
     const pInput = $('password');
     const errBox = $('loginError');
 
-    document.querySelectorAll('.role-chip, .role').forEach(ch => {
+    // Blank inputs by default (Q7a)
+    if (uInput) uInput.value = '';
+    if (pInput) pInput.value = '';
+
+    document.querySelectorAll('.role-chip, .role, .role-tab-btn').forEach(ch => {
       ch.addEventListener('click', () => {
-        const r = ch.dataset.role;
+        const r = (ch.dataset.role || '').toUpperCase();
         if (DEMO_ACCOUNTS[r]) {
           if (uInput) uInput.value = DEMO_ACCOUNTS[r].u;
           if (pInput) pInput.value = DEMO_ACCOUNTS[r].p;
         }
       });
     });
-
-    if (uInput && !uInput.value) uInput.value = DEMO_ACCOUNTS.STUDENT.u;
-    if (pInput && !pInput.value) pInput.value = DEMO_ACCOUNTS.STUDENT.p;
 
     window.login = async function () {
       if (errBox) errBox.textContent = '';
@@ -997,7 +1011,14 @@
   // ============================================================
   async function initAdminPage() {
     if (document.body.dataset.page !== 'admin') return;
-    await whoami();
+
+    // Client-side auth guard (Q9a)
+    const me = await whoami();
+    if (!me || (me.role || '').toLowerCase() !== 'admin') {
+      window.location.replace('login.html?redirect=admin.html');
+      return;
+    }
+
     await refreshAdmin();
 
     window.autoGenUserCreds = function () {
@@ -1028,6 +1049,7 @@
       const username = $('uUsername') ? $('uUsername').value.trim() : '';
       const password = $('uPassword') ? $('uPassword').value.trim() : '';
       const phone = $('uPhone') ? $('uPhone').value.trim() : '';
+      const initialCourse = $('uCourse') ? $('uCourse').value : '';
 
       if (!name || !username || !password) {
         if (window.UI && window.UI.toast) window.UI.toast('error', 'Please fill name, username, and password.');
@@ -1040,12 +1062,46 @@
       const r = await apiPost('/api/admin/user', { role, name, username, password, phone, rollNo, department: dept });
       if (r.ok) {
         if (window.UI && window.UI.toast) window.UI.toast('success', `User @${username} added successfully!`);
+
+        // Auto-enroll student in selected initial course if provided (Q2a)
+        if (role === 'Student' && rollNo && initialCourse) {
+          try {
+            await apiPost('/api/admin/enroll', { rollNo, courseCode: initialCourse });
+          } catch (e) {}
+        }
+
+        // Display animated credentials confirmation card (Q2a)
+        const credBox = $('createdCredsBox');
+        if (credBox) {
+          if ($('credName')) $('credName').textContent = name;
+          if ($('credRoll')) $('credRoll').textContent = rollNo || 'N/A';
+          if ($('credUser')) $('credUser').textContent = username;
+          if ($('credPass')) $('credPass').textContent = password;
+          if ($('credCourse')) $('credCourse').textContent = initialCourse || 'General';
+          credBox.style.display = 'block';
+          credBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         ['uName', 'uUsername', 'uPassword', 'uPhone', 'uRoll'].forEach(id => { if ($(id)) $(id).value = ''; });
         refreshAdmin();
       } else {
         const err = r.data.error || 'Failed to add user.';
         if (window.UI && window.UI.toast) window.UI.toast('error', err);
       }
+    };
+
+    window.copyCredentials = function () {
+      const u = $('credUser') ? $('credUser').textContent : '';
+      const p = $('credPass') ? $('credPass').textContent : '';
+      const n = $('credName') ? $('credName').textContent : '';
+      const r = $('credRoll') ? $('credRoll').textContent : '';
+      const c = $('credCourse') ? $('credCourse').textContent : '';
+      const text = `AcadHub User Account Credentials:\nName: ${n}\nRoll Number: ${r}\nUsername: ${u}\nPassword: ${p}\nCourse: ${c}\nPortal Login: ${window.location.origin}/login.html`;
+      navigator.clipboard.writeText(text).then(() => {
+        if (window.UI && window.UI.toast) window.UI.toast('success', 'Credentials copied to clipboard!');
+      }).catch(() => {
+        if (window.UI && window.UI.toast) window.UI.toast('info', `Username: ${u} | Password: ${p}`);
+      });
     };
 
     window.deleteUser = async function (id, username) {
@@ -1272,7 +1328,7 @@
           <td><span class="graph-course-code">${esc(t.course_code)}</span> <span class="muted">${esc(t.course_name)}</span></td>
           <td>${esc(t.start_time)} - ${esc(t.end_time)}</td>
           <td><span class="chip ok">${esc(t.room || 'Hall A-101')}</span></td>
-          <td>${esc(t.faculty_name || 'Prof. Rumneek')}</td>
+          <td>${esc(t.faculty_name || 'Prof. Raj Sharma')}</td>
           <td>
             <button class="btn ghost" style="padding:4px 8px;font-size:12px;color:var(--danger);" onclick="window.deleteTimetableSlot(${t.timetable_id})"><i data-i="trash"></i></button>
           </td>
@@ -1286,7 +1342,7 @@
       const startTime = $('ttStart') ? $('ttStart').value.trim() : '09:00 AM';
       const endTime = $('ttEnd') ? $('ttEnd').value.trim() : '10:50 AM';
       const room = $('ttRoom') ? $('ttRoom').value.trim() : 'Hall A-101';
-      const facultyName = $('ttFaculty') ? $('ttFaculty').value.trim() : 'Prof. Rumneek';
+      const facultyName = $('ttFaculty') ? $('ttFaculty').value.trim() : 'Prof. Raj Sharma';
 
       if (!courseCode) {
         if (window.UI && window.UI.toast) window.UI.toast('error', 'Select a course.');
@@ -1604,9 +1660,16 @@
 
   async function initFacultyPage() {
     if (document.body.dataset.page !== 'faculty') return;
+
+    // Client-side auth guard (Q9a)
+    const me = await whoami();
+    if (!me || (me.role || '').toLowerCase() !== 'faculty') {
+      window.location.replace('login.html?redirect=faculty.html');
+      return;
+    }
+
     setupDropzoneEvents('smDropzone', 'smFileInput', window.handleMaterialFileSelect);
     setupDropzoneEvents('asDropzone', 'asFileInput', window.handleAssignmentFileSelect);
-    await whoami();
     document.querySelectorAll('.seg[data-group="fac"] button').forEach(b => {
       b.addEventListener('click', () => {
         const tab = b.dataset.tab;
@@ -1830,7 +1893,23 @@
     if (maxMarks) fd.append('maxMarks', maxMarks);
     if (file) fd.append('file', file);
 
-    const r = await apiPostFormData('/api/faculty/material-upload', fd);
+    let r;
+    const progressWrap = $('asUploadProgress');
+    const progressBar = $('asProgressBar');
+    const progressText = $('asProgressText');
+    if (file && window.uploadWithProgress && window.__ACADHUB_BACKEND_LIVE) {
+      if (progressWrap) progressWrap.classList.add('active');
+      try {
+        r = await window.uploadWithProgress('/api/faculty/material-upload', fd, (pct, loaded, total) => {
+          if (progressBar) progressBar.style.width = pct + '%';
+          if (progressText) progressText.textContent = `${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})`;
+        });
+      } finally {
+        if (progressWrap) progressWrap.classList.remove('active');
+      }
+    } else {
+      r = await apiPostFormData('/api/faculty/material-upload', fd);
+    }
     if (r.ok) {
       if (window.UI && window.UI.toast) {
         window.UI.toast('success', file ? `Assignment & question file "${file.name}" published successfully!` : 'Assignment published successfully!');
@@ -1991,7 +2070,23 @@
     if (maxMarks) fd.append('maxMarks', maxMarks);
     if (file) fd.append('file', file);
 
-    const r = await apiPostFormData('/api/faculty/material-upload', fd);
+    let r;
+    const progressWrap = $('asUploadProgress');
+    const progressBar = $('asProgressBar');
+    const progressText = $('asProgressText');
+    if (file && window.uploadWithProgress && window.__ACADHUB_BACKEND_LIVE) {
+      if (progressWrap) progressWrap.classList.add('active');
+      try {
+        r = await window.uploadWithProgress('/api/faculty/material-upload', fd, (pct, loaded, total) => {
+          if (progressBar) progressBar.style.width = pct + '%';
+          if (progressText) progressText.textContent = `${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})`;
+        });
+      } finally {
+        if (progressWrap) progressWrap.classList.remove('active');
+      }
+    } else {
+      r = await apiPostFormData('/api/faculty/material-upload', fd);
+    }
     if (r.ok) {
       if (window.UI && window.UI.toast) {
         window.UI.toast('success', file ? `Material & file "${file.name}" uploaded successfully!` : 'Study Material published!');
@@ -2232,8 +2327,15 @@
 
   async function initStudentPage() {
     if (document.body.dataset.page !== 'student') return;
+
+    // Client-side auth guard (Q9a)
+    const me = await whoami();
+    if (!me || (me.role || '').toLowerCase() !== 'student') {
+      window.location.replace('login.html?redirect=student.html');
+      return;
+    }
+
     setupDropzoneEvents('subDropzone', 'subFileInput', window.handleStudentFileSelect);
-    await whoami();
     await refreshStudent();
     await window.loadStudentMaterials();
     await window.loadStudentSubmissions();
@@ -2325,9 +2427,13 @@
         if (marksDonutVal) marksDonutVal.textContent = avgPct + '%';
         if (marksCaption) marksCaption.textContent = `Average across ${courses.length} course(s)`;
       } else {
-        if (marksDonut) marksDonut.style.setProperty('--pct', 79);
-        if (marksDonutVal) marksDonutVal.textContent = '79%';
-        if (marksCaption) marksCaption.textContent = 'Average across 3 assessment(s)';
+        if (marksDonut) {
+          marksDonut.style.setProperty('--pct', 0);
+          marksDonut.className = 'donut';
+        }
+        if (marksDonutVal) marksDonutVal.textContent = '0%';
+        if (marksCaption) marksCaption.textContent = 'No assessments graded yet';
+        marksBarsList.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px;">No graded assessments on record</div>';
       }
     }
 
@@ -2343,14 +2449,14 @@
     if (attBarsList) {
       if (attList.length) {
         attBarsList.innerHTML = attList.map(a => {
-          const pCount = a.presentCount != null ? Number(a.presentCount) : (a.present_count != null ? Number(a.present_count) : 3);
-          const tCount = a.totalClasses != null ? Number(a.totalClasses) : (a.total_classes != null ? Number(a.total_classes) : 4);
+          const pCount = a.presentCount != null ? Number(a.presentCount) : (a.present_count != null ? Number(a.present_count) : 0);
+          const tCount = a.totalClasses != null ? Number(a.totalClasses) : (a.total_classes != null ? Number(a.total_classes) : 0);
           sumAtt += pCount;
           sumTot += tCount;
-          const pct = a.attendancePct != null ? Number(a.attendancePct) : (a.attendance_pct != null ? Number(a.attendance_pct) : (tCount > 0 ? (pCount / tCount) * 100 : 75));
+          const pct = a.attendancePct != null ? Number(a.attendancePct) : (a.attendance_pct != null ? Number(a.attendance_pct) : (tCount > 0 ? (pCount / tCount) * 100 : 0));
           const roundPct = Math.round(pct);
           const tone = roundPct >= 75 ? 'good' : (roundPct >= 60 ? 'warn' : 'bad');
-          const code = a.courseCode || a.course_code || 'UCS310';
+          const code = a.courseCode || a.course_code || 'Course';
 
           return `
             <div class="bar-row">
@@ -2361,7 +2467,7 @@
           `;
         }).join('');
 
-        const overallPct = sumTot > 0 ? Math.round((sumAtt / sumTot) * 100) : (attInfo.percentage != null ? Math.round(attInfo.percentage) : 75);
+        const overallPct = sumTot > 0 ? Math.round((sumAtt / sumTot) * 100) : (attInfo.percentage != null ? Math.round(attInfo.percentage) : 0);
         if (attDonut) {
           attDonut.style.setProperty('--pct', overallPct);
           attDonut.className = 'donut ' + (overallPct >= 75 ? 'good' : (overallPct >= 60 ? 'warn' : 'bad'));
@@ -2370,8 +2476,8 @@
         if (attCaption) attCaption.textContent = `${sumAtt} of ${sumTot} classes attended`;
       } else if (courses.length) {
         attBarsList.innerHTML = courses.map(c => {
-          const pct = Math.round(Number(c.attendance_pct || 75));
-          const tone = pct >= 75 ? 'good' : 'warn';
+          const pct = Math.round(Number(c.attendance_pct || 0));
+          const tone = pct >= 75 ? 'good' : (pct >= 60 ? 'warn' : 'bad');
           return `
             <div class="bar-row">
               <span class="bar-label" title="${esc(c.course_code)}">${esc(c.course_code)}</span>
@@ -2381,19 +2487,23 @@
           `;
         }).join('');
 
-        const overallPct = attInfo.percentage != null ? Math.round(attInfo.percentage) : 75;
+        const overallPct = attInfo.percentage != null ? Math.round(attInfo.percentage) : 0;
         if (attDonut) {
           attDonut.style.setProperty('--pct', overallPct);
           attDonut.className = 'donut ' + (overallPct >= 75 ? 'good' : 'warn');
         }
         if (attDonutVal) attDonutVal.textContent = overallPct + '%';
-        const attended = attInfo.attended != null ? attInfo.attended : 3;
-        const total = attInfo.total != null ? attInfo.total : 4;
+        const attended = attInfo.attended != null ? attInfo.attended : 0;
+        const total = attInfo.total != null ? attInfo.total : 0;
         if (attCaption) attCaption.textContent = `${attended} of ${total} classes attended`;
       } else {
-        if (attDonut) attDonut.style.setProperty('--pct', 75);
-        if (attDonutVal) attDonutVal.textContent = '75%';
-        if (attCaption) attCaption.textContent = '3 of 4 classes attended';
+        if (attDonut) {
+          attDonut.style.setProperty('--pct', 0);
+          attDonut.className = 'donut';
+        }
+        if (attDonutVal) attDonutVal.textContent = '0%';
+        if (attCaption) attCaption.textContent = 'No attendance recorded yet';
+        attBarsList.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px;">No attendance records found</div>';
       }
     }
 
@@ -2633,6 +2743,8 @@
       window.loadFacultySubmissions();
     } else if (tabId === 'tabAtt' && window.loadStudents) {
       window.loadStudents();
+    } else if (tabId === 'tabMarks' && window.loadStudents) {
+      window.loadStudents();
     }
   };
 
@@ -2671,6 +2783,10 @@
       window.loadAuditLogs();
     } else if (tabId === 'tabLists' && window.loadUsersTable) {
       window.loadUsersTable();
+    } else if (tabId === 'tabTimetables' && window.loadAdminTimetables) {
+      window.loadAdminTimetables();
+    } else if (tabId === 'tabAnnouncements' && window.loadAdminAnnouncements) {
+      window.loadAdminAnnouncements();
     }
   };
 
@@ -2851,24 +2967,19 @@
 
         return `
           <div class="ann-card ${isRecent ? 'fresh-announcement' : ''} ${cat.includes('urgent') ? 'urgent' : ''}">
-            ${isRecent ? `<div class="fresh-ribbon"><i data-i="zap"></i> Broadcasted within the last hour</div>` : ''}
             <div class="ann-top">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="chip ${chipClass}">${esc(a.category || 'University-Wide')}</span>
-                ${isRecent ? `<span class="chip-fresh-pulse"><span class="fresh-dot"></span> NEW &bull; ${esc(age.timeLabel)}</span>` : ''}
-              </div>
-              <span class="${isRecent ? 'fresh-time' : 'muted'}" style="font-size:11.5px;" title="${esc(a.posted_at || '')}">
+              <span class="chip ${chipClass}">${esc(a.category || 'General')}</span>
+              <span class="muted" style="font-size:12px;" title="${esc(a.posted_at || '')}">
                 <i data-i="clock"></i> ${esc(age.timeLabel)}
               </span>
             </div>
-            <div class="ann-title" style="${isRecent ? 'color:#f0fdfa;' : ''}">${esc(a.title)}</div>
+            <div class="ann-title">${esc(a.title)}</div>
             <div class="ann-content">${esc(a.content)}</div>
             <div class="ann-footer">
               <span style="display:flex;align-items:center;gap:6px;">
                 <i data-i="user" style="color:var(--teal)"></i>
                 <b>${esc(a.author || 'University Administration')}</b>
               </span>
-              <span class="chip" style="font-size:11px;background:var(--raised);"><i data-i="shield"></i> Verified</span>
             </div>
           </div>
         `;
@@ -2990,7 +3101,24 @@
     if (fileUrl) fd.append('fileUrl', fileUrl);
     if (file) fd.append('file', file);
 
-    const r = await apiPostFormData('/api/student/submit-upload', fd);
+    let r;
+    const progressWrap = $('subUploadProgress');
+    const progressBar = $('subProgressBar');
+    const progressText = $('subProgressText');
+    if (file && window.uploadWithProgress && window.__ACADHUB_BACKEND_LIVE) {
+      if (progressWrap) progressWrap.classList.add('active');
+      try {
+        r = await window.uploadWithProgress('/api/student/submit-upload', fd, (pct, loaded, total) => {
+          if (progressBar) progressBar.style.width = pct + '%';
+          if (progressText) progressText.textContent = `${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})`;
+        });
+      } finally {
+        if (progressWrap) progressWrap.classList.remove('active');
+      }
+    } else {
+      r = await apiPostFormData('/api/student/submit-upload', fd);
+    }
+
     if (r.ok) {
       if (window.UI && window.UI.toast) {
         window.UI.toast('success', file ? `Work with file "${file.name}" sent to professor!` : 'Work sent successfully to professor!');
