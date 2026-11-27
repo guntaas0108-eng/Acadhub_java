@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261106.9">
+<link rel="stylesheet" href="style.css?v=20261128.3">
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -469,13 +469,17 @@ body::before {
 /* Responsive Viewports */
 @media (max-width: 960px) {
   .auth-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 500px;
     margin-top: 60px;
   }
   .form-column {
     border-right: none;
     padding: 30px 22px;
+    min-width: 0;
+  }
+  [data-theme="light"] .form-column {
+    border-right: none !important;
   }
   .illustration-pane {
     display: none;
@@ -485,7 +489,190 @@ body::before {
     right: 20px;
   }
 }
+
+@media (max-width: 520px) {
+  body {
+    padding: 76px 12px 24px;
+    align-items: flex-start;
+  }
+  .top-nav {
+    top: 14px;
+    left: 12px;
+    right: 12px;
+  }
+  .back-link {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .auth-stage {
+    margin-top: 0;
+    border-radius: 18px;
+  }
+  .form-column {
+    padding: 14px;
+  }
+  .login-card-inner {
+    padding: 20px 16px;
+    min-width: 0;
+  }
+  .role-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+  .role-tab-btn {
+    padding: 8px 4px;
+    font-size: 11.5px;
+    gap: 4px;
+    min-width: 0;
+  }
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-label-row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+/* High Contrast Light Mode for Login */
+[data-theme="light"] body {
+  background: #EEF2F6 !important;
+  color: #0F172A !important;
+}
+[data-theme="light"] body::before,
+[data-theme="light"] .stars {
+  display: none !important;
+}
+[data-theme="light"] .auth-stage {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12) !important;
+  border-radius: 24px !important;
+}
+[data-theme="light"] .form-column {
+  background: #FFFFFF !important;
+  border-right: 1.5px solid #CBD5E1 !important;
+}
+[data-theme="light"] .login-card-inner {
+  background: #FFFFFF !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 0 !important;
+}
+[data-theme="light"] .brand-link {
+  color: #0F172A !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] .brand-logo {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
+}
+[data-theme="light"] .pane-heading h1 {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .form-label {
+  color: #1E293B !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .input-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] .input-box input {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  font-weight: 600 !important;
+  transition: all 0.15s ease !important;
+}
+[data-theme="light"] .input-box input:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25) !important;
+  background: #FFFFFF !important;
+}
+[data-theme="light"] .input-box input::placeholder {
+  color: #64748B !important;
+}
+[data-theme="light"] .role-tabs {
+  background: #E2E8F0 !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+}
+[data-theme="light"] .role-tab-btn {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .role-tab-btn.active {
+  background: #0284C7 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35) !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .btn-login-theme {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4) !important;
+}
+[data-theme="light"] .btn-login-theme:hover {
+  background: linear-gradient(135deg, #0369A1, #1D4ED8) !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5) !important;
+}
+[data-theme="light"] .btn-preset {
+  background: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .btn-preset:hover {
+  background: #EEF2F6 !important;
+  border-color: #0284C7 !important;
+  color: #0284C7 !important;
+}
+[data-theme="light"] .back-link {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0284C7 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+[data-theme="light"] .illustration-pane {
+  background: #F1F5F9 !important;
+  border-left: 1.5px solid #CBD5E1 !important;
+}
+[data-theme="light"] .remember-row label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+[data-theme="light"] .forgot-link {
+  color: #0284C7 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .password-toggle-btn {
+  color: #475569 !important;
+}
+[data-theme="light"] .password-toggle-btn:hover {
+  color: #0284C7 !important;
+}
+[data-theme="light"] .theme-toggle {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+[data-theme="light"] .divider {
+  color: #64748B !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .divider::before,
+[data-theme="light"] .divider::after {
+  border-bottom: 1.5px solid #CBD5E1 !important;
+}
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('acadhub-theme')||'dark'}catch(e){}</script>
 </head>
 
 <body>
@@ -498,7 +685,12 @@ body::before {
     <div class="brand-logo">A</div>
     <span>AcadHub</span>
   </a>
-  <a href="index.html" class="back-link">← Back to Home</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+      <i data-i="moon"></i><i data-i="sun"></i>
+    </button>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
 </header>
 
 <!-- Main Split Auth Stage (Reference Image Layout in Ocean Teal Theme) -->
@@ -509,19 +701,18 @@ body::before {
     <div class="login-card-inner">
       <div class="pane-heading">
         <h1>Login</h1>
-        <p>Doesn't have an account yet? <a href="index.html#portals">Contact Admin</a></p>
       </div>
 
       <!-- Role Switcher Tabs (Student, Faculty, Admin) -->
       <div class="role-tabs" role="tablist" aria-label="Select Role">
         <button type="button" class="role-tab-btn active" data-role="STUDENT">
-          <span>🎓</span> Student
+          <i data-i="cap"></i> Student
         </button>
         <button type="button" class="role-tab-btn" data-role="FACULTY">
-          <span>📘</span> Faculty
+          <i data-i="book"></i> Faculty
         </button>
         <button type="button" class="role-tab-btn" data-role="ADMIN">
-          <span>🛡️</span> Admin
+          <i data-i="shield"></i> Admin
         </button>
       </div>
 
@@ -535,9 +726,9 @@ body::before {
 
         <!-- Username / Roll No -->
         <div class="form-group">
-          <label class="form-label" for="username">Email Address or Roll No</label>
+          <label class="form-label" for="username">Username or Roll No</label>
           <div class="input-box">
-            <input id="username" type="text" placeholder="you@example.com or roll no" autocomplete="username" required>
+            <input id="username" type="text" placeholder="Enter username or roll number" autocomplete="username" required>
           </div>
         </div>
 
@@ -548,9 +739,9 @@ body::before {
             <a href="javascript:void(0)" onclick="if(window.UI&&window.UI.toast){window.UI.toast('info','Please contact Dean of Academic Affairs (doaa30) to reset credentials.')}" class="forgot-link">Forgot Password?</a>
           </div>
           <div class="input-box">
-            <input id="password" type="password" placeholder="Enter 6 character or more" autocomplete="current-password" required>
+            <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
             <button type="button" class="password-toggle-btn" id="pwToggle" aria-label="Toggle password visibility">
-              <span id="pwIcon">👁️</span>
+              <span id="pwIcon" style="font-size:11px;font-weight:700;color:var(--teal);">SHOW</span>
             </button>
           </div>
         </div>
@@ -566,21 +757,21 @@ body::before {
 
         <!-- Main Login Button -->
         <button id="loginBtn" class="btn-login-theme" type="submit">
-          <span>LOGIN</span> →
+          <span>LOGIN</span> &rarr;
         </button>
 
         <!-- Divider -->
         <div class="divider">
-          <span>or quick preset</span>
+          <span>Quick Demo Access</span>
         </div>
 
         <!-- Quick Preset Switcher Buttons -->
         <div class="social-grid">
           <button type="button" class="btn-preset" onclick="window.switchAndFillRole('STUDENT')">
-            <span style="font-size:15px;">🎓</span> Student Demo
+            <i data-i="cap"></i> Student Demo
           </button>
           <button type="button" class="btn-preset" onclick="window.switchAndFillRole('FACULTY')">
-            <span style="font-size:15px;">📘</span> Faculty Demo
+            <i data-i="book"></i> Faculty Demo
           </button>
         </div>
       </form>
@@ -589,13 +780,6 @@ body::before {
 
   <!-- Right Column: Dynamic Role Workstation Illustration -->
   <section class="illustration-pane" aria-label="Role Workstation Illustration">
-    
-    <!-- Dynamic Role Header Banner -->
-    <div class="illust-role-header">
-      <div class="illust-role-badge" id="illustRoleBadge">
-        <span>🎓</span> Student Learning Desk
-      </div>
-    </div>
 
     <!-- 3 Dynamic Vector Scenes Container -->
     <div class="scene-stage">
@@ -633,7 +817,7 @@ body::before {
         <rect x="375" y="169" width="48" height="3" rx="1.5" fill="#14B8A6"/>
         <rect x="375" y="176" width="56" height="3" rx="1.5" fill="#38BDF8"/>
         <rect x="316" y="200" width="128" height="20" rx="4" fill="#0E2029" stroke="rgba(20,184,166,0.3)" stroke-width="1"/>
-        <text x="325" y="213" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="700" fill="#5EEAD4">UCS310 Lab 4 · Done ✓</text>
+        <text x="325" y="213" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="700" fill="#5EEAD4">UCS310 Lab 4 Â· Done âœ“</text>
 
         <!-- Floating Badges for Student (Radiating Arc above Monitor) -->
         <!-- 1. Orange/Coral Bubble: Verified Checkmark -->
@@ -730,7 +914,7 @@ body::before {
         <!-- Wall Digital Smartboard (CS310 Lecture Flow & Architecture) -->
         <rect x="260" y="86" width="240" height="96" rx="8" fill="#071822" stroke="#38BDF8" stroke-width="2"/>
         <rect x="266" y="92" width="228" height="84" rx="5" fill="#0C2330"/>
-        <text x="276" y="108" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" font-weight="800" fill="#38BDF8">CS310 · Advanced Database Systems</text>
+        <text x="276" y="108" font-family="'Plus Jakarta Sans',sans-serif" font-size="9" font-weight="800" fill="#38BDF8">CS310 Â· Advanced Database Systems</text>
         <line x1="276" y1="113" x2="475" y2="113" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
         <!-- Flow diagram blocks on board -->
         <rect x="278" y="121" width="48" height="18" rx="3" fill="#14303C" stroke="#14B8A6" stroke-width="1"/>
@@ -884,7 +1068,7 @@ body::before {
 
         <!-- Right Screen: Accountability Matrix Network -->
         <rect x="405" y="140" width="115" height="92" rx="6" fill="#07131A" stroke="#A855F7" stroke-width="1.6"/>
-        <text x="413" y="154" font-family="'Plus Jakarta Sans',sans-serif" font-size="6.5" font-weight="800" fill="#C084FC">Accountability 360°</text>
+        <text x="413" y="154" font-family="'Plus Jakarta Sans',sans-serif" font-size="6.5" font-weight="800" fill="#C084FC">Accountability 360Â°</text>
         <!-- Connected network nodes -->
         <circle cx="462" cy="180" r="8" fill="#14B8A6"/>
         <text x="462" y="183" font-family="'Plus Jakarta Sans',sans-serif" font-size="4.5" font-weight="900" fill="#031417" text-anchor="middle">UCS</text>
@@ -966,8 +1150,8 @@ body::before {
 
 </main>
 
-<script src="ui.js?v=20261106.9"></script>
-<script src="app.js?v=20261106.9"></script>
+<script src="ui.js?v=20261128.3"></script>
+<script src="app.js?v=20261128.3"></script>
 
 <script>
 // Password Show/Hide Toggle
@@ -979,7 +1163,7 @@ if (pwToggle && pwInput) {
   pwToggle.addEventListener('click', () => {
     const isPw = pwInput.type === 'password';
     pwInput.type = isPw ? 'text' : 'password';
-    pwIcon.textContent = isPw ? '🙈' : '👁️';
+    pwIcon.textContent = isPw ? 'HIDE' : 'SHOW';
   });
 }
 
@@ -988,19 +1172,19 @@ const DEMO_PRESETS = {
   STUDENT: {
     u: 'kriti16',
     p: 'kri16',
-    title: '🎓 Student Learning Desk',
+    title: 'Student Learning Desk',
     sceneId: 'sceneStudent'
   },
   FACULTY: {
     u: 'rumneek24',
     p: 'rum24',
-    title: '📘 Faculty Academic Portal',
+    title: 'Faculty Academic Portal',
     sceneId: 'sceneFaculty'
   },
   ADMIN: {
     u: 'doaa30',
     p: 'adm@123',
-    title: '🛡️ Admin University Console',
+    title: 'Admin University Console',
     sceneId: 'sceneAdmin'
   }
 };
@@ -1029,7 +1213,7 @@ window.switchAndFillRole = function(role) {
   const preset = DEMO_PRESETS[role];
   if (!preset) return;
 
-  // 2. Pre-fill Credentials
+  // 2. Pre-fill Credentials on explicit click
   if (uInput) uInput.value = preset.u;
   if (pInput) pInput.value = preset.p;
 
@@ -1053,9 +1237,16 @@ document.querySelectorAll('.role-tab-btn').forEach(btn => {
   });
 });
 
-// Auto-populate default Student credentials and illustration on initial load
+// Q7a: Keep input fields blank by default on load, only initialize illustration
 window.addEventListener('DOMContentLoaded', () => {
-  window.switchAndFillRole('STUDENT');
+  const targetSvg = document.getElementById('sceneStudent');
+  if (targetSvg) targetSvg.classList.add('active');
+  const badgeEl = document.getElementById('illustRoleBadge');
+  if (badgeEl) badgeEl.textContent = 'Student Learning Desk';
+  const uInput = document.getElementById('username');
+  const pInput = document.getElementById('password');
+  if (uInput) uInput.value = '';
+  if (pInput) pInput.value = '';
 });
 </script>
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AcadHub · Admin</title>
+<title>AcadHub Â· Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128.1">
+<link rel="stylesheet" href="style.css?v=20261128.3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('acadhub-theme')||'dark'}catch(e){}</script>
 </head>
 <body data-page="admin">
@@ -32,13 +32,21 @@
         <i data-i="home" class="nav-icon"></i>
         <span>Dashboard</span>
       </a>
+      <a href="#tabUsers" class="athena-nav-link" onclick="window.switchAdminTab&&window.switchAdminTab('tabUsers', this);return false;">
+        <i data-i="plus" class="nav-icon"></i>
+        <span>Add User</span>
+      </a>
       <a href="#tabLists" class="athena-nav-link" onclick="window.switchAdminTab&&window.switchAdminTab('tabLists', this);return false;">
         <i data-i="users" class="nav-icon"></i>
-        <span>User Accounts</span>
+        <span>Directory &amp; Accounts</span>
+      </a>
+      <a href="#tabEnroll" class="athena-nav-link" onclick="window.switchAdminTab&&window.switchAdminTab('tabEnroll', this);return false;">
+        <i data-i="check" class="nav-icon"></i>
+        <span>Enroll &amp; Assign</span>
       </a>
       <a href="#tabCourses" class="athena-nav-link" onclick="window.switchAdminTab&&window.switchAdminTab('tabCourses', this);return false;">
         <i data-i="book" class="nav-icon"></i>
-        <span>Courses &amp; Rosters</span>
+        <span>Courses</span>
       </a>
       <a href="#riskTable" class="athena-nav-link" onclick="window.switchAdminTab&&window.switchAdminTab('riskTable', this);return false;">
         <i data-i="alert" class="nav-icon"></i>
@@ -138,16 +146,13 @@
 
     <!-- Smart Insight -->
     <article class="card insight span-12" data-insight="#riskTable">
-      <i data-i="info"></i><p class="insight-text">Checking attendance and performance across all courses…</p>
+      <i data-i="info"></i><p class="insight-text">Checking attendance and performance across all coursesâ€¦</p>
     </article>
 
     <!-- LIVE COURSE ENROLLMENT DISTRIBUTION GRAPH -->
     <section class="card span-12" id="enrollmentGraphSection">
       <div class="card-head">
-        <div>
-          <h2><i data-i="trend"></i>Course Enrollment Distribution Graph</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Live student enrollment load across each academic course and assigned faculty instructor.</p>
-        </div>
+        <h2><i data-i="trend"></i>Course Enrollments</h2>
         <span class="pill ok" id="graphTotalBadge">Total Active: 0</span>
       </div>
       <div class="graph-container" id="enrollmentGraphBars"></div>
@@ -156,12 +161,9 @@
     <!-- ACADEMIC ACCOUNTABILITY & CONNECTIVITY MATRIX -->
     <section class="card span-12" id="accountabilityMatrixSection">
       <div class="card-head">
-        <div>
-          <h2><i data-i="users"></i>Academic Accountability & Course Connectivity Matrix</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Full 360° accountability connecting each Course ↔ Assigned Faculty ↔ Enrolled Students roster.</p>
-        </div>
+        <h2><i data-i="users"></i>Course &amp; Faculty Mapping</h2>
       </div>
-      <div class="table-wrap" data-empty-title="No courses mapped" data-empty-text="Create courses and assign faculty to build accountability connections.">
+      <div class="table-wrap" data-empty-title="No courses mapped" data-empty-text="Create courses and assign faculty to get started.">
         <table>
           <thead>
             <tr>
@@ -179,18 +181,15 @@
     <!-- FACULTY WORKLOAD & SUPERVISION -->
     <section class="card span-12" id="facultyWorkloadSection">
       <div class="card-head">
-        <div>
-          <h2><i data-i="award"></i>Faculty Accountability & Mentorship Workload</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Breakdown of courses taught and total unique students under each professor's instruction.</p>
-        </div>
+        <h2><i data-i="award"></i>Faculty Workload</h2>
       </div>
       <div class="fac-workload-grid" id="facultyWorkloadList"></div>
     </section>
 
     <!-- At-Risk Students Table -->
     <section class="card span-12" id="riskTable">
-      <div class="card-head"><h2><i data-i="alert"></i>At-risk students</h2><span class="muted" style="font-size:13px">Attendance below 75% or failing marks</span></div>
-      <div class="table-wrap" data-empty-title="No at-risk students" data-empty-text="Everyone is above the threshold. Nice work.">
+      <div class="card-head"><h2><i data-i="alert"></i>At-Risk Students</h2></div>
+      <div class="table-wrap" data-empty-title="No at-risk students" data-empty-text="No at-risk students found.">
         <table>
           <thead><tr><th>Student</th><th>Course</th><th>Attendance</th><th>Marks</th></tr></thead>
           <tbody id="riskBody"></tbody>
@@ -213,9 +212,8 @@
 
       <!-- Add User Panel -->
       <div class="tab-panel show" data-group="admin" id="tabUsers">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-          <p class="muted">Generate student or faculty accounts with instant login credentials.</p>
-          <button class="btn" type="button" onclick="window.autoGenUserCreds&&window.autoGenUserCreds()"><i data-i="sparkle"></i>Auto-Generate Username & Password</button>
+        <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <button class="btn" type="button" onclick="window.autoGenUserCreds&&window.autoGenUserCreds()"><i data-i="sparkle"></i>Auto-Generate Credentials</button>
         </div>
 
         <div class="form-grid">
@@ -232,6 +230,7 @@
           <div class="field"><input id="uPassword" type="text" placeholder=" " required><label for="uPassword">Password</label></div>
           <div class="field"><input id="uRoll" type="number" placeholder=" "><label for="uRoll">Roll No (for Student)</label></div>
           <div class="field"><input id="uDept" placeholder=" " value="CSE"><label for="uDept">Department</label></div>
+          <div class="field"><input id="uPhone" type="tel" placeholder=" "><label for="uPhone">Phone Number</label></div>
           <div class="field sel fixed">
             <select id="uCourse">
               <option value="">-- Optional: Enroll in Course --</option>
@@ -252,12 +251,12 @@
             </div>
             <button class="btn ghost" type="button" onclick="window.copyCredentials&&window.copyCredentials()"><i data-i="copy"></i>Copy Login Info</button>
           </div>
-          <p class="muted" style="font-size:13px;margin-bottom:12px;">Share these details with the student. They can immediately log into the student portal:</p>
-          <div class="cred-grid">
+          <div class="cred-grid" style="margin-top:12px;">
             <div class="cred-item"><span>Full Name</span><strong id="credName">--</strong></div>
             <div class="cred-item"><span>Roll Number</span><strong id="credRoll">--</strong></div>
             <div class="cred-item"><span>Username</span><strong id="credUser">--</strong></div>
             <div class="cred-item"><span>Password</span><strong id="credPass">--</strong></div>
+            <div class="cred-item"><span>Phone</span><strong id="credPhone">--</strong></div>
             <div class="cred-item"><span>Enrolled Course</span><strong id="credCourse">--</strong></div>
           </div>
         </div>
@@ -302,13 +301,10 @@
         <div class="bento" style="gap:16px">
           <div class="span-12">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-              <div>
-                <h2 style="margin-bottom:4px;"><i data-i="users"></i>User Accounts &amp; Permissions</h2>
-                <p class="muted" style="font-size:13px;">Manage student and faculty accounts, edit details, or toggle active status.</p>
-              </div>
+              <h2><i data-i="users"></i>Directory &amp; Accounts</h2>
               <button class="btn" type="button" onclick="window.refreshAdmin&&window.refreshAdmin()"><i data-i="search"></i>Refresh Directory</button>
             </div>
-            <div class="table-wrap" data-empty-title="No users yet" data-empty-text="Add a student or faculty member to get started.">
+            <div class="table-wrap" data-empty-title="No users yet" data-empty-text="No accounts created yet.">
               <table>
                 <thead>
                   <tr>
@@ -328,7 +324,7 @@
 
           <div class="span-12" style="margin-top:10px;">
             <h2 style="margin-bottom:10px"><i data-i="book"></i>Active Academic Courses</h2>
-            <div class="table-wrap" data-empty-title="No courses yet" data-empty-text="Create a course from the Add course tab.">
+            <div class="table-wrap" data-empty-title="No courses yet" data-empty-text="No courses created yet.">
               <table><thead><tr><th>Code</th><th>Name</th></tr></thead><tbody id="coursesBody"></tbody></table>
             </div>
           </div>
@@ -338,8 +334,7 @@
       <!-- Student Transcripts Tab (Screenshot 4) -->
       <div class="tab-panel" data-group="admin" id="tabTranscripts">
         <div style="margin-bottom:18px;">
-          <h2><i data-i="award"></i>Generate Official Student Academic Transcripts</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Printable official academic records including course credits, SGPA, CGPA, and university certification.</p>
+          <h2><i data-i="award"></i>Student Transcripts</h2>
         </div>
         <div class="form-grid" style="grid-template-columns: 1fr auto; align-items:flex-end; max-width:600px;">
           <div class="field sel fixed">
@@ -356,8 +351,7 @@
       <!-- Timetables & Examination Schedules Tab (Screenshot 4) -->
       <div class="tab-panel" data-group="admin" id="tabTimetables">
         <div style="margin-bottom:18px;">
-          <h2><i data-i="cal"></i>Timetables &amp; Examination Schedules</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Manage lecture slots, classrooms, and examination schedules across all university departments.</p>
+          <h2><i data-i="cal"></i>Timetables &amp; Schedules</h2>
         </div>
 
         <div class="form-grid" style="margin-bottom:20px;">
@@ -376,13 +370,13 @@
           <div class="field"><input id="ttStart" placeholder=" " value="09:00 AM"><label for="ttStart">Start Time</label></div>
           <div class="field"><input id="ttEnd" placeholder=" " value="10:50 AM"><label for="ttEnd">End Time</label></div>
           <div class="field"><input id="ttRoom" placeholder=" " value="Hall A-101"><label for="ttRoom">Room / Lecture Hall</label></div>
-          <div class="field"><input id="ttFaculty" placeholder=" " value="Prof. Rumneek"><label for="ttFaculty">Faculty Instructor</label></div>
+          <div class="field"><input id="ttFaculty" placeholder=" " value="Prof. Raj Sharma"><label for="ttFaculty">Faculty Instructor</label></div>
         </div>
         <div class="form-actions" style="margin-bottom:24px;">
           <button class="btn primary magnetic spin" type="button" onclick="window.addTimetableSlot&&window.addTimetableSlot()"><i data-i="plus"></i>Schedule Lecture Slot</button>
         </div>
 
-        <div class="table-wrap" data-empty-title="No timetable scheduled" data-empty-text="Add lecture slots above to build the university timetable.">
+        <div class="table-wrap" data-empty-title="No timetable scheduled" data-empty-text="No timetable slots scheduled.">
           <table>
             <thead>
               <tr>
@@ -402,8 +396,7 @@
       <!-- University Announcements Tab (Screenshot 4) -->
       <div class="tab-panel" data-group="admin" id="tabAnnouncements">
         <div style="margin-bottom:18px;">
-          <h2><i data-i="clip"></i>Publish University-Wide Announcements</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Broadcast notifications directly to all faculty desks and student workspaces.</p>
+          <h2><i data-i="clip"></i>Announcements</h2>
         </div>
 
         <div class="form-grid" style="margin-bottom:20px;">
@@ -429,7 +422,7 @@
           <button class="btn primary magnetic spin" type="button" onclick="window.publishAnnouncement&&window.publishAnnouncement()"><i data-i="upload"></i>Publish Broadcast Announcement</button>
         </div>
 
-        <div class="table-wrap" data-empty-title="No announcements" data-empty-text="Publish announcements above to broadcast across the campus.">
+        <div class="table-wrap" data-empty-title="No announcements" data-empty-text="No announcements published yet.">
           <table>
             <thead>
               <tr>
@@ -448,13 +441,10 @@
       <!-- Audit Logs & System Activity Tab (Screenshot 4) -->
       <div class="tab-panel" data-group="admin" id="tabAudit">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-          <div>
-            <h2><i data-i="shield"></i>Audit Logs &amp; System Activity</h2>
-            <p class="muted" style="font-size:13px;margin-top:4px;">Immutable audit trail of user logins, attendance submissions, and grade updates.</p>
-          </div>
+          <h2><i data-i="shield"></i>Audit Logs</h2>
           <button class="btn" type="button" onclick="window.loadAuditLogs&&window.loadAuditLogs()"><i data-i="search"></i>Refresh Logs</button>
         </div>
-        <div class="table-wrap" data-empty-title="No audit logs yet" data-empty-text="System activity logs will stream in real-time.">
+        <div class="table-wrap" data-empty-title="No audit logs yet" data-empty-text="No audit logs recorded yet.">
           <table>
             <thead>
               <tr>
@@ -520,7 +510,7 @@
   </div>
 </div>
 
-<script src="ui.js?v=20261128.1"></script>
-<script src="app.js?v=20261128.1"></script>
+<script src="ui.js?v=20261128.3"></script>
+<script src="app.js?v=20261128.3"></script>
 </body>
 </html>

@@ -48,7 +48,8 @@ public class DBConnection {
         };
 
         String[] candidatePasswords = {
-            ENV_PASS != null ? ENV_PASS : "padlopadlo",
+            ENV_PASS != null ? ENV_PASS : "lavsql23",
+            "lavsql23",
             "padlopadlo",
             "root",
             "admin",

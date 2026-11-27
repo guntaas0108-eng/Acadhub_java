@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AcadHub · Student Dashboard</title>
+<title>AcadHub Â· Student Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128.1">
+<link rel="stylesheet" href="style.css?v=20261128.3">
 <style>
   .modern-dropzone {
     position: relative; border: 2px dashed rgba(20, 184, 166, 0.35); border-radius: 14px;
@@ -147,11 +147,10 @@
         <!-- Top Header Row -->
         <div class="athena-header-row">
           <div class="athena-greeting">
-            <h1>Welcome Back! 👋</h1>
-            <p>Here's your academic overview for today.</p>
+            <h1>Welcome Back!</h1>
           </div>
           <div class="athena-action-pills">
-            <button type="button" class="athena-action-pill" onclick="window.switchStudentView&&window.switchStudentView('announcements', this)">📢 Campus Notices</button>
+            <button type="button" class="athena-action-pill" onclick="window.switchStudentView&&window.switchStudentView('announcements', this)"><i data-i="trend"></i> Campus Notices</button>
             <button type="button" class="athena-action-pill active" onclick="window.scrollToSection('studyMaterialsSection')">Modules &amp; Files</button>
             <button type="button" class="athena-action-pill" onclick="window.scrollToSection('submissionsSection')">Submissions</button>
             <button type="button" class="athena-action-pill" onclick="window.scrollToSection('overviewChartsGrid')">Academic Grades</button>
@@ -173,7 +172,7 @@
         </div>
 
     <!-- Academic Overview: Marks by assessment & Attendance (2-Column Donut + Progress Bar Layout) -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;" id="overviewChartsGrid">
+    <div class="overview-charts-grid" id="overviewChartsGrid">
       
       <!-- Card 1: Marks by assessment (Screenshot 2-column Donut Layout) -->
       <div class="card" style="margin-bottom:0;">
@@ -235,15 +234,12 @@
             <i data-i="trend"></i>
           </div>
           <div>
-            <h2>📢 Campus Announcements &amp; Notices</h2>
-            <p class="muted" style="margin-top:2px;font-size:13px;">
-              Official broadcast notifications published by university administration and academic departments.
-            </p>
+            <h2>Campus Notices</h2>
           </div>
         </div>
         <div style="display:flex;gap:10px;align-items:center;">
-          <span class="chip ok" id="announcementsCountBadge" style="font-weight:600;"><i data-i="check-circle"></i> Active Notices</span>
-          <button class="btn" type="button" onclick="window.loadStudentAnnouncements&&window.loadStudentAnnouncements()"><i data-i="search"></i>Refresh Notices</button>
+          <span class="chip ok" id="announcementsCountBadge" style="font-weight:600;"><i data-i="check-circle"></i> Active</span>
+          <button class="btn" type="button" onclick="window.loadStudentAnnouncements&&window.loadStudentAnnouncements()"><i data-i="search"></i>Refresh</button>
         </div>
       </div>
       <div class="announcements-grid" id="studentAnnouncementsList"></div>
@@ -253,14 +249,11 @@
     <section class="card" id="studyMaterialsSection">
       <div class="card-head" style="flex-wrap:wrap;">
         <div>
-          <h2><i data-i="book"></i>Course Study Materials &amp; Assignments</h2>
-          <p class="muted" style="margin-top:4px;font-size:13px;">
-            🔒 Displaying assignments, slides, and notes exclusively for courses you are enrolled in.
-          </p>
+          <h2><i data-i="book"></i>Study Materials &amp; Assignments</h2>
         </div>
         <div class="field sel fixed" style="width:240px;margin-bottom:0;">
           <select id="stCourseFilter" onchange="window.filterStudentMaterials&&window.filterStudentMaterials(this.value)">
-            <option value="">All My Enrolled Courses</option>
+            <option value="">All My Courses</option>
           </select>
           <label for="stCourseFilter">Filter Course</label>
         </div>
@@ -272,10 +265,9 @@
     <section class="card" id="submissionsSection">
       <div class="card-head">
         <div>
-          <h2><i data-i="clip"></i>My Submissions &amp; Teacher Feedback</h2>
-          <p class="muted" style="font-size:13px;margin-top:4px;">Submissions with marks awarded and individual feedback.</p>
+          <h2><i data-i="clip"></i>Submissions &amp; Feedback</h2>
         </div>
-        <button class="btn" type="button" onclick="window.loadStudentSubmissions&&window.loadStudentSubmissions()"><i data-i="search"></i>Refresh Status</button>
+        <button class="btn" type="button" onclick="window.loadStudentSubmissions&&window.loadStudentSubmissions()"><i data-i="search"></i>Refresh</button>
       </div>
       <div class="submissions-grid" id="studentSubmissionsList"></div>
     </section>
@@ -329,7 +321,6 @@
           </div>
           <div class="dropzone-text">
             <div class="dropzone-primary">Click to browse or drop solution file</div>
-            <div class="dropzone-secondary">Supported: PDF, Word (DOCX), Code files, ZIP, Images (Up to 50MB)</div>
           </div>
           <button type="button" class="dropzone-browse-btn" onclick="event.stopPropagation();document.getElementById('subFileInput').click()">
             <i data-i="file"></i> Choose File from PC
@@ -351,6 +342,17 @@
           <button type="button" class="file-remove-btn" onclick="window.clearStudentFile&&window.clearStudentFile()" title="Remove file">
             <i data-i="trash"></i> Remove
           </button>
+        </div>
+
+        <!-- Real-time Upload Progress Bar (Q8a) -->
+        <div class="upload-progress-wrap" id="subUploadProgress">
+          <div class="upload-progress-header">
+            <span>Uploading Solution File...</span>
+            <span id="subProgressText">0%</span>
+          </div>
+          <div class="upload-progress-track">
+            <div class="upload-progress-bar" id="subProgressBar"></div>
+          </div>
         </div>
       </div>
 
@@ -390,7 +392,7 @@
   </div>
 </div>
 
-<script src="ui.js?v=20261128.1"></script>
-<script src="app.js?v=20261128.1"></script>
+<script src="ui.js?v=20261128.3"></script>
+<script src="app.js?v=20261128.3"></script>
 </body>
 </html>
