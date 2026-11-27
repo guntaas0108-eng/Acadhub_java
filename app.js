@@ -2703,7 +2703,7 @@
         <div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, #5B4DFF, #8B5CF6); color:#fff; display:grid; place-items:center; font-weight:800; font-size:12px; flex-shrink:0;">${initial}</div>
         <div style="background:rgba(91, 77, 255, 0.15); border:1px solid rgba(91, 77, 255, 0.35); border-radius:12px; padding:10px 14px; max-width:85%;">
           <div style="font-size:12px; font-weight:700; color:#A5B4FC;">${u} <span class="muted" style="font-size:10px; margin-left:6px;">Just now</span></div>
-          <div style="font-size:13px; color:#fff; margin-top:3px;">${text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</div>
+          <div style="font-size:13px; color:var(--text); margin-top:3px;">${text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</div>
         </div>
       `;
       stream.appendChild(div);
@@ -2861,7 +2861,7 @@
                 <i data-i="clock"></i> ${esc(age.timeLabel)}
               </span>
             </div>
-            <div class="ann-title" style="${isRecent ? 'color:#f0fdfa;' : ''}">${esc(a.title)}</div>
+            <div class="ann-title">${esc(a.title)}</div>
             <div class="ann-content">${esc(a.content)}</div>
             <div class="ann-footer">
               <span style="display:flex;align-items:center;gap:6px;">

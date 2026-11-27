@@ -60,21 +60,38 @@
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   };
-  root.dataset.theme = store.get('acadhub-theme') || 'dark';
-  const applyTheme = t => { root.dataset.theme = t; store.set('acadhub-theme', t); };
+  const applyTheme = t => {
+    const mode = t === 'light' ? 'light' : 'dark';
+    root.dataset.theme = mode;
+    root.style.colorScheme = mode;
+    store.set('acadhub-theme', mode);
+    const btn = $('#themeToggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(mode === 'light'));
+      btn.title = mode === 'dark' ? 'Switch to Light Theme (T)' : 'Switch to Dark Theme (T)';
+    }
+  };
+  applyTheme(store.get('acadhub-theme') === 'light' ? 'light' : 'dark');
   function toggleTheme(ev) {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     if (!document.startViewTransition || reduce) { applyTheme(next); return; }
     const btn = $('#themeToggle');
     const b = btn ? btn.getBoundingClientRect() : { left: innerWidth - 60, top: 20, width: 0, height: 0 };
     const x = ev && ev.clientX ? ev.clientX : b.left + b.width / 2;
     const y = ev && ev.clientY ? ev.clientY : b.top + b.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const vt = document.startViewTransition(() => applyTheme(next));
-    vt.ready.then(() => root.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-      { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
-    )).catch(() => {});
+    try {
+      root.classList.add('theme-switching');
+      const vt = document.startViewTransition(() => applyTheme(next));
+      vt.ready.then(() => root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 580, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      )).catch(() => {});
+      vt.finished.finally(() => root.classList.remove('theme-switching'));
+    } catch (e) {
+      root.classList.remove('theme-switching');
+      applyTheme(next);
+    }
   }
 
   /* ---------- toasts ---------- */
@@ -314,7 +331,14 @@
   /* ---------- init ---------- */
   function init() {
     hydrateIcons();
-    const tt = $('#themeToggle'); if (tt) tt.addEventListener('click', toggleTheme);
+    const tt = $('#themeToggle');
+    if (tt) {
+      if (!tt.dataset.themeBound) {
+        tt.dataset.themeBound = '1';
+        tt.addEventListener('click', toggleTheme);
+      }
+      applyTheme(root.dataset.theme);
+    }
     $$('.bento > *').forEach((c, i) => c.style.setProperty('--i', i));
     initTableWraps(); initTabs();
     const pal = initPalette();
@@ -370,5 +394,5 @@
   
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.UI = { toast, confetti, toggleTheme, icon };
+  window.UI = { toast, confetti, toggleTheme, icon, icons: hydrateIcons };
 })();
