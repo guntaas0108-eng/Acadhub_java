@@ -997,8 +997,8 @@
   // ============================================================
   async function initAdminPage() {
     if (document.body.dataset.page !== 'admin') return;
+    window.refreshAdmin = refreshAdmin;
     await whoami();
-    await refreshAdmin();
 
     window.autoGenUserCreds = function () {
       const name = ($('uName') ? $('uName').value.trim() : '') || 'Student';
@@ -1061,8 +1061,10 @@
     };
 
     window.assignCourse = async function () {
-      const facultyId = $('aFaculty') ? parseInt($('aFaculty').value, 10) : 0;
-      const courseCode = $('aCourse') ? $('aCourse').value : '';
+      const facEl = $('gFaculty') || $('aFaculty');
+      const crsEl = $('gCourse') || $('aCourse');
+      const facultyId = facEl ? parseInt(facEl.value, 10) : 0;
+      const courseCode = crsEl ? crsEl.value : '';
       if (!facultyId || !courseCode) {
         if (window.UI && window.UI.toast) window.UI.toast('error', 'Select faculty and course.');
         return;
@@ -1075,6 +1077,7 @@
         if (window.UI && window.UI.toast) window.UI.toast('error', r.data.error || 'Failed to assign.');
       }
     };
+    window.assignFaculty = window.assignCourse;
 
     window.enrollStudent = async function () {
       const rollNo = $('eStudent') ? parseInt($('eStudent').value, 10) : 0;
@@ -1278,6 +1281,7 @@
           </td>
         </tr>
       `).join('');
+      if (window.UI && window.UI.icons) window.UI.icons();
     };
 
     window.addTimetableSlot = async function () {
@@ -1328,6 +1332,7 @@
           </td>
         </tr>
       `).join('');
+      if (window.UI && window.UI.icons) window.UI.icons();
     };
 
     window.publishAnnouncement = async function () {
@@ -1376,6 +1381,17 @@
         </tr>
       `).join('');
     };
+
+    document.querySelectorAll('.seg[data-group="admin"] button').forEach(b => {
+      b.addEventListener('click', () => {
+        const tab = b.dataset.tab;
+        if (tab === 'tabTimetables' && window.loadAdminTimetables) window.loadAdminTimetables();
+        else if (tab === 'tabAnnouncements' && window.loadAdminAnnouncements) window.loadAdminAnnouncements();
+        else if (tab === 'tabAudit' && window.loadAuditLogs) window.loadAuditLogs();
+      });
+    });
+
+    await refreshAdmin();
   }
 
   async function refreshAdmin() {
@@ -1518,7 +1534,7 @@
     if (opts) {
       if (opts.courses) {
         const cOpts = opts.courses.map(c => `<option value="${esc(c.course_code)}">${esc(c.course_code)} - ${esc(c.course_name)}</option>`).join('');
-        ['aCourse', 'eCourse', 'uCourse', 'ttCourseSelect'].forEach(id => { if ($(id)) $(id).innerHTML = cOpts; });
+        ['aCourse', 'gCourse', 'eCourse', 'uCourse', 'ttCourseSelect'].forEach(id => { if ($(id)) $(id).innerHTML = cOpts; });
         if ($('coursesBody')) {
           $('coursesBody').innerHTML = opts.courses.map(c => `<tr><td><b>${esc(c.course_code)}</b></td><td>${esc(c.course_name)}</td></tr>`).join('');
         }
@@ -1527,8 +1543,9 @@
         if ($('eStudent')) $('eStudent').innerHTML = opts.students.map(s => `<option value="${esc(s.roll_no)}">${esc(s.name)} (Roll: ${esc(s.roll_no)})</option>`).join('');
         if ($('transcriptStudentSelect')) $('transcriptStudentSelect').innerHTML = opts.students.map(s => `<option value="${esc(s.roll_no)}">${esc(s.name)} (Roll: ${esc(s.roll_no)})</option>`).join('');
       }
-      if (opts.faculty && $('aFaculty')) {
-        $('aFaculty').innerHTML = opts.faculty.map(f => `<option value="${esc(f.faculty_id)}">${esc(f.name)}</option>`).join('');
+      if (opts.faculty) {
+        const fOpts = opts.faculty.map(f => `<option value="${esc(f.faculty_id)}">${esc(f.name)}</option>`).join('');
+        ['aFaculty', 'gFaculty'].forEach(id => { if ($(id)) $(id).innerHTML = fOpts; });
       }
     }
 
@@ -2669,6 +2686,10 @@
 
     if (tabId === 'tabAudit' && window.loadAuditLogs) {
       window.loadAuditLogs();
+    } else if (tabId === 'tabAnnouncements' && window.loadAdminAnnouncements) {
+      window.loadAdminAnnouncements();
+    } else if (tabId === 'tabTimetables' && window.loadAdminTimetables) {
+      window.loadAdminTimetables();
     } else if (tabId === 'tabLists' && window.loadUsersTable) {
       window.loadUsersTable();
     }
